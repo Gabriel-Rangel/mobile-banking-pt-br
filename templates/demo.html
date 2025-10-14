@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,8 +25,8 @@
                                 <i class="fas fa-arrow-left"></i>
                             </button>
                             <div class="user-greeting">
-                                <h2>Good morning, {{ user.name.split()[0] }}</h2>
-                                <p>Welcome back to your Bank</p>
+                                <h2>Bom dia, {{ user.name.split()[0] }}</h2>
+                                <p>Bem-vindo(a) de volta ao seu Banco</p>
                             </div>
                         </div>
                         <div class="header-actions">
@@ -45,18 +45,18 @@
                 <section class="balance-section">
                     <div class="balance-card">
                         <div class="balance-header">
-                            <h3>Account Balance</h3>
+                            <h3>Saldo da Conta</h3>
                             <button class="eye-btn">
                                 <i class="fas fa-eye"></i>
                             </button>
                         </div>
                         <div class="balance-amount">
-                            <span class="currency">$</span>
+                            <span class="currency">R$</span>
                             <span class="amount">{{ "{:,.2f}".format(user.balance) }}</span>
                         </div>
                         <div class="balance-change positive">
                             <i class="fas fa-arrow-up"></i>
-                            <span>+2.3% this month</span>
+                            <span>+2.3% este mês</span>
                         </div>
                     </div>
                 </section>
@@ -65,29 +65,29 @@
                 <section class="credit-section">
                     <div class="credit-card">
                         <div class="credit-header">
-                            <h3>Credit Limit</h3>
-                            <span class="credit-used">${{ "{:,}".format(user.credit_used) }} / ${{ "{:,}".format(user.credit_limit) }}</span>
+                            <h3>Limite de Crédito</h3>
+                            <span class="credit-used">R${{ "{:,}".format(user.credit_used) }} / R${{ "{:,}".format(user.credit_limit) }}</span>
                         </div>
                         <div class="credit-progress">
                             <div class="progress-bar">
                                 <div class="progress-fill" style="width: {{ (user.credit_used / user.credit_limit * 100)|round(1) }}%"></div>
                             </div>
                             <div class="progress-labels">
-                                <span>Used</span>
+                                <span>Utilizado</span>
                                 <span class="available">
-                                    <button id="requestIncreaseBtn" class="request-increase-btn" onclick="showConsentPopup()">Request increase</button>
+                                    <button id="requestIncreaseBtn" class="request-increase-btn" onclick="showConsentPopup()">Solicitar Aumento</button>
                                 </span>
                             </div>
                         </div>
                         <div id="creditNotification" class="credit-notification">
-                            Credit limit increase request submitted. You'll receive an update shortly.
+                            Solicitação de aumento de limite enviada. Você receberá uma atualização em breve.
                         </div>
                     </div>
                 </section>
 
                 <!-- Credit Card Section -->
                 <section class="card-section">
-                    <h3 class="section-title">My Cards</h3>
+                    <h3 class="section-title">Meus Cartões</h3>
                     <div class="card-carousel">
                         <div class="credit-card-display">
                             <div class="card-front">
@@ -103,11 +103,11 @@
                                 </div>
                                 <div class="card-details d-flex justify-content-between">
                                     <div class="card-holder">
-                                        <p class="label">Card Holder</p>
+                                        <p class="label">Titular do Cartão</p>
                                         <h5>{{ user.name }}</h5>
                                     </div>
                                     <div class="card-expiry">
-                                        <p class="label">Expires</p>
+                                        <p class="label">Validade</p>
                                         <h5>12/26</h5>
                                     </div>
                                 </div>
@@ -116,11 +116,11 @@
                         <div class="card-actions">
                             <button class="action-btn">
                                 <i class="fas fa-lock"></i>
-                                <span>Freeze Card</span>
+                                <span>Bloquear</span>
                             </button>
                             <button class="action-btn">
                                 <i class="fas fa-cog"></i>
-                                <span>Settings</span>
+                                <span>Ajustes</span>
                             </button>
                         </div>
                     </div>
@@ -128,23 +128,23 @@
 
                 <!-- Quick Actions -->
                 <section class="quick-actions">
-                    <h3 class="section-title">Quick Actions</h3>
+                    <h3 class="section-title">Ações Rápidas</h3>
                     <div class="actions-grid">
                         <button class="action-item">
                             <i class="fas fa-paper-plane"></i>
-                            <span>Send Money</span>
+                            <span>Enviar</span>
                         </button>
                         <button class="action-item">
                             <i class="fas fa-download"></i>
-                            <span>Request</span>
+                            <span>Receber</span>
                         </button>
                         <button class="action-item">
                             <i class="fas fa-mobile-alt"></i>
-                            <span>Top Up</span>
+                            <span>Recarga</span>
                         </button>
                         <button class="action-item">
                             <i class="fas fa-receipt"></i>
-                            <span>Bills</span>
+                            <span>Contas</span>
                         </button>
                     </div>
                 </section>
@@ -152,8 +152,8 @@
                 <!-- Recent Transactions -->
                 <section class="transactions-section">
                     <div class="transactions-header">
-                        <h3 class="section-title">Recent Transactions</h3>
-                        <button class="view-all-btn">View All</button>
+                        <h3 class="section-title">Transações Recentes</h3>
+                        <button class="view-all-btn">Ver Todas</button>
                     </div>
                     <div class="transactions-list">
                         {% for transaction in user.transactions %}
@@ -177,7 +177,7 @@
                             </div>
                             <div class="transaction-amount {% if transaction.amount > 0 %}positive{% else %}negative{% endif %}">
                                 <span>{% if transaction.amount > 0 %}+{% endif %}</span>
-                                <span>${{ "{:,.2f}".format(transaction.amount|abs) }}</span>
+                                <span>R${{ "{:,.2f}".format(transaction.amount|abs) }}</span>
                             </div>
                         </div>
                         {% endfor %}
@@ -189,23 +189,23 @@
                 <nav class="bottom-nav">
                     <button class="nav-item active">
                         <i class="fas fa-home"></i>
-                        <span>Home</span>
+                        <span>Início</span>
                     </button>
                     <button class="nav-item">
                         <i class="fas fa-exchange-alt"></i>
-                        <span>Payments</span>
+                        <span>Pagar</span>
                     </button>
                     <button class="nav-item">
                         <i class="fas fa-credit-card"></i>
-                        <span>Cards</span>
+                        <span>Cartões</span>
                     </button>
                     <button class="nav-item">
                         <i class="fas fa-chart-line"></i>
-                        <span>Insights</span>
+                        <span>Análises</span>
                     </button>
                     <button class="nav-item">
                         <i class="fas fa-ellipsis-h"></i>
-                        <span>More</span>
+                        <span>Mais</span>
                     </button>
                 </nav>
 
@@ -213,30 +213,30 @@
                 <div id="consentPopup" class="consent-popup">
                     <div class="consent-dialog">
                         <div class="consent-header">
-                            <div class="consent-title">Credit Limit Increase</div>
-                            <div class="consent-subtitle">Authorization Required</div>
+                            <div class="consent-title">Aumento de Limite de Crédito</div>
+                            <div class="consent-subtitle">Autorização Necessária</div>
                         </div>
                         <div class="consent-content">
                             <div class="consent-text">
-                                To process your credit limit increase request, we need your consent to:
+                                Para processar sua solicitação de aumento de limite, precisamos do seu consentimento para:
                                 <br><br>
-                                • Review your transaction history and spending patterns<br>
-                                • Perform a soft credit check with credit bureaus<br>
-                                • Analyze your account activity and payment history
+                                • Revisar seu histórico de transações e padrões de gastos<br>
+                                • Realizar uma consulta de crédito nos birôs de crédito<br>
+                                • Analisar a atividade da sua conta e histórico de pagamentos
                             </div>
                             <div class="consent-warning">
-                                <strong>Important:</strong> This may result in a credit inquiry that could temporarily affect your credit score.
+                                <strong>Importante:</strong> Isso pode resultar em uma consulta ao seu score de crédito que pode afetá-lo temporariamente.
                             </div>
                             
                             <div class="income-section">
-                                <label for="annualIncome" class="income-label">Annual Net Income (USD):</label>
-                                <input type="number" id="annualIncome" class="income-input" placeholder="Enter your annual net income" min="0" step="1000">
-                                <div class="income-note">This information is required for credit evaluation.</div>
+                                <label for="annualIncome" class="income-label">Renda Anual Líquida (R$):</label>
+                                <input type="number" id="annualIncome" class="income-input" placeholder="Digite sua renda anual líquida" min="0" step="1000">
+                                <div class="income-note">Esta informação é necessária para a avaliação de crédito.</div>
                             </div>
                         </div>
                         <div class="consent-actions">
-                            <button class="consent-accept" onclick="acceptCreditRequest()">I Agree</button>
-                            <button class="consent-cancel" onclick="closeConsentPopup()">Cancel</button>
+                            <button class="consent-accept" onclick="acceptCreditRequest()">Eu Concordo</button>
+                            <button class="consent-cancel" onclick="closeConsentPopup()">Cancelar</button>
                         </div>
                     </div>
                 </div>
@@ -249,20 +249,20 @@
         <!-- API Demo Panel -->
         <div class="api-panel">
             <div class="panel-header">
-                <h2 id="panelTitle">Rule Based Decisioning</h2>
-                <p id="panelDescription">This demo showcases traditional rule-based credit processing workflows that follow predefined business logic and criteria for lending decisions.</p>
+                <h2 id="panelTitle">Decisão Baseada em Regras</h2>
+                <p id="panelDescription">Esta demo mostra fluxos de trabalho tradicionais de processamento de crédito baseados em regras, que seguem uma lógica de negócios e critérios pré-definidos para decisões de empréstimo.</p>
             </div>
 
             <div class="ai-toggle-container">
                 <input type="checkbox" id="aiToggle" class="ai-checkbox" onchange="toggleAIMode()">
-                <label for="aiToggle" class="ai-toggle-label">Enable Agentic AI Decisioning</label>
+                <label for="aiToggle" class="ai-toggle-label">Ativar Decisão com IA Agente</label>
             </div>
 
-            <button class="api-button" onclick="executeCreditCheckApiCalls()">Request credit limit increase</button>
+            <button class="api-button" onclick="executeCreditCheckApiCalls()">Solicitar aumento de limite de crédito</button>
 
             <div class="output-container">
                 <div id="api-output">
-                    <p class="output-placeholder" id="outputPlaceholder">Press the button to initiate credit decisioning workflow</p>
+                    <p class="output-placeholder" id="outputPlaceholder">Pressione o botão para iniciar o fluxo de decisão de crédito</p>
                 </div>
             </div>
         </div>
@@ -288,7 +288,7 @@
                         document.title = `${brand.brand_name} Banking - {{ user.name }}`;
                         const welcomeText = document.querySelector('.user-greeting p');
                         if (welcomeText) {
-                            welcomeText.textContent = `Welcome to ${brand.brand_name}`;
+                            welcomeText.textContent = `Bem-vindo(a) ao ${brand.brand_name}`;
                         }
                     }
                     
@@ -302,10 +302,10 @@
                             // Priority: icon (best for cards) > symbol > logo (fallback)
                             if (brand.images.icon && brand.images.icon.url) {
                                 imageUrl = brand.images.icon.url;
-                                altText += 'icon';
+                                altText += 'ícone';
                             } else if (brand.images.symbol && brand.images.symbol.url) {
                                 imageUrl = brand.images.symbol.url;
-                                altText += 'symbol';
+                                altText += 'símbolo';
                             } else if (brand.images.logo && brand.images.logo.url) {
                                 imageUrl = brand.images.logo.url;
                                 altText += 'logo';
@@ -317,7 +317,7 @@
                         }
                     }
                 } catch (e) {
-                    console.error('Error parsing brand identity:', e);
+                    console.error('Erro ao analisar a identidade da marca:', e);
                 }
             }
         });
@@ -348,13 +348,13 @@
             const outputPlaceholder = document.getElementById('outputPlaceholder');
             
             if (aiToggle.checked) {
-                panelTitle.textContent = 'AI Augmented Decisioning';
-                panelDescription.textContent = 'This demo showcases how generative AI and agentic workflows can accelerate credit inquiries through intelligent data analysis. Our AI agents orchestrate multiple API calls, combining internal customer transaction data with third-party credit bureau information to make real-time lending decisions with enhanced accuracy and speed.';
-                outputPlaceholder.textContent = 'Press the button to start executing Agentic Workflow';
+                panelTitle.textContent = 'Decisão Aumentada por IA';
+                panelDescription.textContent = 'Esta demo mostra como a IA generativa e os fluxos de trabalho com agentes podem acelerar as consultas de crédito através da análise inteligente de dados. Nossos agentes de IA orquestram múltiplas chamadas de API, combinando dados internos de transações de clientes com informações de birôs de crédito de terceiros para tomar decisões de empréstimo em tempo real com maior precisão e velocidade.';
+                outputPlaceholder.textContent = 'Pressione o botão para iniciar a execução do Fluxo de Trabalho do Agente';
             } else {
-                panelTitle.textContent = 'Rule Based Decisioning';
-                panelDescription.textContent = 'This demo showcases traditional rule-based credit processing workflows that follow predefined business logic and criteria for lending decisions.';
-                outputPlaceholder.textContent = 'Press the button to initiate credit decisioning workflow';
+                panelTitle.textContent = 'Decisão Baseada em Regras';
+                panelDescription.textContent = 'Esta demo mostra fluxos de trabalho tradicionais de processamento de crédito baseados em regras, que seguem uma lógica de negócios e critérios pré-definidos para decisões de empréstimo.';
+                outputPlaceholder.textContent = 'Pressione o botão para iniciar o fluxo de decisão de crédito';
             }
         }
 
@@ -377,13 +377,13 @@
             const income = parseInt(incomeInput.value);
             
             if (!income || income <= 0) {
-                alert('Please enter a valid annual income.');
+                alert('Por favor, insira uma renda anual válida.');
                 incomeInput.focus();
                 return;
             }
             
             if (income < 10000) {
-                alert('Annual income must be at least $10,000 for credit evaluation.');
+                alert('A renda anual deve ser de pelo menos R$10.000 para avaliação de crédito.');
                 incomeInput.focus();
                 return;
             }
@@ -399,7 +399,7 @@
             
             // Show notification with spinner
             const notification = document.getElementById('creditNotification');
-            notification.textContent = 'Credit limit increase request submitted. You\'ll receive an update shortly.';
+            notification.textContent = 'Solicitação de aumento de limite enviada. Você receberá uma atualização em breve.';
             notification.className = 'credit-notification show spinner';
             
             // Execute credit check API calls on the right panel
@@ -434,7 +434,7 @@
                             <span class="api-method">PUT</span>
                             <span class="api-url">/api/credit/provision</span>
                         </div>
-                        <div class="api-status loading">Provisioning new credit limit...<span class="api-spinner"></span></div>
+                        <div class="api-status loading">Provisionando novo limite de crédito...<span class="api-spinner"></span></div>
                     `;
                     
                     // Add TSYS logo underneath
@@ -445,7 +445,7 @@
                             <img src="{{ url_for('static', filename='tsys.svg') }}" alt="TSYS" class="api-provider-logo">
                             <div class="provider-info">
                                 <span class="api-provider-text">TSYS</span>
-                                <span class="api-badge">API CALL</span>
+                                <span class="api-badge">CHAMADA DE API</span>
                             </div>
                         </div>
                     `;
@@ -471,7 +471,7 @@
                     
                     // Extract new credit limit from response data first
                     let newLimit = null;
-                    if (data.agent_output && data.agent_output.includes('$10,000')) {
+                    if (data.agent_output && data.agent_output.includes('R$10.000')) {
                         newLimit = 10000;
                     } else if (data.new_limit) {
                         newLimit = data.new_limit;
@@ -496,7 +496,7 @@
                         // Update progress bar
                         progressBar.style.width = `${newUtilization}%`;
                         
-                        console.log(`Credit limit updated: $${newLimit.toLocaleString()}, Utilization: ${newUtilization}%`);
+                        console.log(`Limite de crédito atualizado: R$${newLimit.toLocaleString()}, Utilização: ${newUtilization}%`);
                     }
                 } else if (actualDecision === 'CONDITIONAL') {
                     // Decision was CONDITIONAL - yellow color
@@ -526,11 +526,11 @@
                 requestBtn.style.display = 'none';
             }
             const notification = document.getElementById('creditNotification');
-            notification.textContent = 'Credit limit increase request submitted. You\'ll receive an update shortly.';
+            notification.textContent = 'Solicitação de aumento de limite enviada. Você receberá uma atualização em breve.';
             notification.className = 'credit-notification show spinner';
             
             output.innerHTML = `<div class="api-output-header">
-                ${aiMode ? 'AI-Augmented' : 'Rule-Based'} Credit Limit Increase - Processing:
+                ${aiMode ? 'Aumento de Limite Aumentado por IA' : 'Aumento de Limite Baseado em Regras'} - Processando:
             </div>`;
             
             // Initial scroll to show workflow start
@@ -546,7 +546,7 @@
                             <span class="api-method mcp-method">MCP</span>
                             <span class="api-url mcp-url">mcp://credit_bureau</span>
                         </div>
-                        <div class="api-status loading">Connecting to credit bureau services...<span class="api-spinner"></span></div>
+                        <div class="api-status loading">Conectando aos serviços de birô de crédito...<span class="api-spinner"></span></div>
                     `;
                 } else {
                     bureauCallDiv.innerHTML = `
@@ -554,7 +554,7 @@
                             <span class="api-method">GET</span>
                             <span class="api-url">/api/credit/bureau</span>
                         </div>
-                        <div class="api-status loading">Fetching credit bureau data...<span class="api-spinner"></span></div>
+                        <div class="api-status loading">Buscando dados do birô de crédito...<span class="api-spinner"></span></div>
                     `;
                 }
                 
@@ -581,7 +581,7 @@
                     <img src="{{ url_for('static', filename='experian.svg') }}" alt="Experian" class="api-provider-logo">
                     <div class="provider-info">
                         <span class="api-provider-text">Experian</span>
-                        <span class="api-badge">API CALL</span>
+                        <span class="api-badge">CHAMADA DE API</span>
                     </div>
                 `;
                 bureauLogosContainer.appendChild(experianDiv);
@@ -596,7 +596,7 @@
                         <img src="{{ url_for('static', filename='clearscore.svg') }}" alt="ClearScore" class="api-provider-logo">
                         <div class="provider-info">
                             <span class="api-provider-text">ClearScore</span>
-                            <span class="builton-badge">Built on Databricks</span>
+                            <span class="builton-badge">Construído em Databricks</span>
                         </div>
                     `;
                     bureauLogosContainer.appendChild(clearscoreDiv);
@@ -609,7 +609,7 @@
                 bureauStatusDiv.className = 'api-status';
                 scrollToBottom(output, 300);
 
-                // Second call - Transactions (MCP in AI mode, API in rule-based)
+                // Segunda chamada - Transações (MCP no modo IA, API no modo baseado em regras)
                 const transactionsCallDiv = document.createElement('div');
                 transactionsCallDiv.className = 'api-call';
                 if (aiMode) {
@@ -618,7 +618,7 @@
                             <span class="api-method mcp-method">MCP</span>
                             <span class="api-url mcp-url">mcp://transaction_insights</span>
                         </div>
-                        <div class="api-status loading">Connecting to transaction services...<span class="api-spinner"></span></div>
+                        <div class="api-status loading">Conectando aos serviços de transações...<span class="api-spinner"></span></div>
                     `;
                 } else {
                     transactionsCallDiv.innerHTML = `
@@ -626,7 +626,7 @@
                             <span class="api-method">GET</span>
                             <span class="api-url">/api/transactions</span>
                         </div>
-                        <div class="api-status loading">Fetching transaction history...<span class="api-spinner"></span></div>
+                        <div class="api-status loading">Buscando histórico de transações...<span class="api-spinner"></span></div>
                     `;
                 }
                 
@@ -638,8 +638,8 @@
                         <div class="api-provider-info databricks-mcp">
                             <img src="{{ url_for('static', filename='databricks.svg') }}" alt="Databricks" class="api-provider-logo">
                             <div class="provider-info">
-                                <span class="api-provider-text">Intelligence Platform</span>
-                                <span class="uc-function-badge">UC FUNCTION</span>
+                                <span class="api-provider-text">Plataforma de Inteligência</span>
+                                <span class="uc-function-badge">FUNÇÃO UC</span>
                             </div>
                         </div>
                     `;
@@ -648,8 +648,8 @@
                         <div class="api-provider-info databricks-api">
                             <img src="{{ url_for('static', filename='databricks.svg') }}" alt="Databricks" class="api-provider-logo">
                             <div class="provider-info">
-                                <span class="api-provider-text">Enterprise Data Warehouse</span>
-                                <span class="read-sql-badge">READ SQL</span>
+                                <span class="api-provider-text">Data Warehouse Corporativo</span>
+                                <span class="read-sql-badge">LEITURA SQL</span>
                             </div>
                         </div>
                     `;
@@ -674,7 +674,7 @@
                             <span class="api-method mcp-method">MCP</span>
                             <span class="api-url mcp-url">mcp://credit_decisioning</span>
                         </div>
-                        <div class="api-status loading">Reasoning...<span class="api-spinner"></span></div>
+                        <div class="api-status loading">Raciocinando...<span class="api-spinner"></span></div>
                     `;
                 } else {
                     callDiv.innerHTML = `
@@ -682,7 +682,7 @@
                             <span class="api-method">POST</span>
                             <span class="api-url">/api/credit/process-request</span>
                         </div>
-                        <div class="api-status loading">Rule-Based Analysis...<span class="api-spinner"></span></div>
+                        <div class="api-status loading">Análise Baseada em Regras...<span class="api-spinner"></span></div>
                     `;
                 }
                 output.appendChild(callDiv);
@@ -723,16 +723,16 @@
                                 // AI mode - display agent output directly
                                 formattedResponse = data.agent_output;
                             } else {
-                                // Rule-based mode - format traditional response
-                                formattedResponse = `DECISION: ${data.decision}\n\n`;
-                                formattedResponse += `Current Credit Limit: $${data.current_limit?.toLocaleString()}\n`;
-                                formattedResponse += `Proposed New Limit: $${data.new_limit?.toLocaleString()}\n`;
-                                formattedResponse += `Credit Score: ${data.credit_score}\n`;
-                                formattedResponse += `Credit Utilization: ${data.credit_utilization}%\n\n`;
-                                formattedResponse += `Recommendation: ${data.recommendation}\n\n`;
+                                // Modo baseado em regras - formata a resposta tradicional
+                                formattedResponse = `DECISÃO: ${data.decision}\n\n`;
+                                formattedResponse += `Limite de Crédito Atual: R$${data.current_limit?.toLocaleString()}\n`;
+                                formattedResponse += `Novo Limite Proposto: R$${data.new_limit?.toLocaleString()}\n`;
+                                formattedResponse += `Score de Crédito: ${data.credit_score}\n`;
+                                formattedResponse += `Utilização de Crédito: ${data.credit_utilization}%\n\n`;
+                                formattedResponse += `Recomendação: ${data.recommendation}\n\n`;
                                 
                                 if (data.score_factors && data.score_factors.length > 0) {
-                                    formattedResponse += 'Score Factors:\n';
+                                    formattedResponse += 'Fatores do Score:\n';
                                     data.score_factors.forEach(factor => {
                                         formattedResponse += `• ${factor}\n`;
                                     });
@@ -747,7 +747,7 @@
                             buttonContainer.style.cssText = 'margin-top: 15px; display: flex; gap: 10px; justify-content: flex-end;';
                             
                             const acceptBtn = document.createElement('button');
-                            acceptBtn.textContent = 'Accept';
+                            acceptBtn.textContent = 'Aceitar';
                             acceptBtn.className = 'decision-btn accept-btn';
                             acceptBtn.style.cssText = 'background: #27ae60; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; transition: background 0.2s ease;';
                             acceptBtn.onmouseover = () => acceptBtn.style.background = '#229954';
@@ -755,7 +755,7 @@
                             acceptBtn.onclick = () => handleCreditDecision('accept', data);
                             
                             const declineBtn = document.createElement('button');
-                            declineBtn.textContent = 'Decline';
+                            declineBtn.textContent = 'Recusar';
                             declineBtn.className = 'decision-btn decline-btn';
                             declineBtn.style.cssText = 'background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; transition: background 0.2s ease;';
                             declineBtn.onmouseover = () => declineBtn.style.background = '#c0392b';
@@ -769,29 +769,29 @@
                             
                             scrollToBottom(output, 500);
                         }).catch(jsonError => {
-                            console.error('JSON parsing error:', jsonError);
-                            statusDiv.textContent = 'Parse Error';
+                            console.error('Erro de análise JSON:', jsonError);
+                            statusDiv.textContent = 'Erro de Análise';
                             statusDiv.className = 'api-status';
                             statusDiv.style.color = '#ef4444';
-                            responseDiv.textContent = 'Failed to parse response';
+                            responseDiv.textContent = 'Falha ao analisar a resposta';
                         });
                     } else {
-                        statusDiv.textContent = 'Error';
+                        statusDiv.textContent = 'Erro';
                         statusDiv.className = 'api-status';
                         statusDiv.style.color = '#ef4444';
-                        responseDiv.textContent = 'Service unavailable';
+                        responseDiv.textContent = 'Serviço indisponível';
                     }
                 })
                 .catch(error => {
                     const statusDiv = callDiv.querySelector('.api-status');
-                    statusDiv.textContent = 'Connection Error';
+                    statusDiv.textContent = 'Erro de Conexão';
                     statusDiv.className = 'api-status';
                     statusDiv.style.color = '#ef4444';
-                    responseDiv.textContent = `Error: ${error.message}`;
+                    responseDiv.textContent = `Erro: ${error.message}`;
                 });
 
             } catch (error) {
-                console.error('Error in API sequence:', error);
+                console.error('Erro na sequência da API:', error);
             }
         }
     </script>

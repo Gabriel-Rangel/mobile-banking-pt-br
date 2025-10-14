@@ -213,11 +213,10 @@ def load_users_from_credit_reports():
     users = {}
     
     id_mapping = {
-        "CXF-DBX-0001": "sarah_chen",
-        "CXF-DBX-0002": "michael_rodriguez", 
-        "CXF-DBX-0003": "jennifer_park",
-        "CXF-DBX-0004": "david_kim",
-        "CXF-DBX-0005": "ron_gabrisko"
+        "CXF-DBX-0001": "ana_julia",
+        "CXF-DBX-0002": "carlos_ferreira", 
+        "CXF-DBX-0003": "ana_sanchez",
+        "CXF-DBX-0004": "lucas_martins"
     }
     
     try:
