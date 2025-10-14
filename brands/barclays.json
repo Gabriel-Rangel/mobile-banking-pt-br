@@ -1,0 +1,22 @@
+{
+  "brand_name": "Barclays",
+  "images": {
+    "logo": {
+      "url": "https://cdn.brandfetch.io/idn8PFm1UN/theme/dark/logo.svg?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#A9A9A9"
+    },
+    "icon": {
+      "url": "https://cdn.brandfetch.io/idn8PFm1UN/w/199/h/199/theme/dark/icon.png?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#A9A9A9"
+    },
+    "symbol": {
+      "url": "https://cdn.brandfetch.io/idn8PFm1UN/theme/dark/symbol.svg?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#A9A9A9"
+    }
+  },
+  "colors": {
+    "color_dark": "#000000",
+    "color_light": "#ffffff",
+    "color_accent": "#0076b6"
+  }
+}

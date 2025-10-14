@@ -1,0 +1,22 @@
+{
+  "id": "CXF-DBX-0001",
+  "name": "Ana Julia Oliveira",
+  "account": "****5429",
+  "balance": 11626.36,
+  "credit_limit": 7000,
+  "credit_used": 2373,
+  "transactions": [
+    {"id": 1, "description": "Adobe Creative Suite", "amount": -52.99, "date": "Hoje, 14:34", "category": "shopping"},
+    {"id": 2, "description": "Pagamento de Freelance", "amount": 1200.0, "date": "Ontem, 09:00", "category": "transfer"},
+    {"id": 3, "description": "Cafeteria do Bairro", "amount": -4.5, "date": "30 de Dez, 11:45", "category": "restaurant"},
+    {"id": 4, "description": "Corrida de App", "amount": -18.75, "date": "29 de Dez, 18:15", "category": "fuel"},
+    {"id": 5, "description": "Loja de Design", "amount": -89.3, "date": "28 de Dez, 19:30", "category": "shopping"}
+  ],
+  "credit_score": 678,
+  "monthly_income": 4166,
+  "employment": "Designer Freelancer",
+  "profile_description": "Trabalhadora da Gig Economy: Renda inconsistente de trabalhos como freelancer e entregadora de aplicativo cria um perfil de crédito imprevisível, mas os últimos meses mostram uma forte trajetória de ganhos e hábitos de consumo disciplinados, indicando uma estabilidade financeira emergente.",
+  "model_output": "DECISÃO: CONTRA-PROPOSTA\n\n• Limite de Crédito Atual: R$7.000\n• Novo Limite Proposto: R$10.500\n• Score de Crédito: 678 (FICO 8)\n• Utilização atual: 33,9% (saldo de R$2.373 em R$7.000 de limite total)\n• Histórico de pagamento perfeito (100% em dia em 81 meses analisados)\n• Arquivo de crédito recente, com a conta mais antiga tendo 39 meses\n\n\nDisciplina de pagamento perfeita com renda média mensal de R$6.224. A IA detecta diversificação de renda da 'gig economy' (corridas de app) impulsionando uma trajetória de renda positiva. A utilização de 33,9% é elevada, mas os padrões comportamentais mostram gastos disciplinados. Aprovar limite de R$10.500 - a diversificação da renda reduz o perfil de risco.",
+  "model_decision": "APROVAR",
+  "new_credit_limit": 10500
+}

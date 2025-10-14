@@ -1,0 +1,22 @@
+{
+  "id": "CXF-DBX-0002",
+  "name": "Carlos Ferreira",
+  "account": "****9847",
+  "balance": 14963.45,
+  "credit_limit": 16500,
+  "credit_used": 8370,
+  "transactions": [
+    {"id": 1, "description": "Compra de Material Escolar", "amount": -156.78, "date": "Hoje, 14:34", "category": "shopping"},
+    {"id": 2, "description": "Depósito de Salário", "amount": 4200.0, "date": "Ontem, 09:00", "category": "transfer"},
+    {"id": 3, "description": "Cantina da Escola", "amount": -8.25, "date": "30 de Dez, 11:45", "category": "restaurant"},
+    {"id": 4, "description": "Posto Shell", "amount": -52.3, "date": "29 de Dez, 18:15", "category": "fuel"},
+    {"id": 5, "description": "Recursos Educacionais", "amount": -34.99, "date": "28 de Dez, 19:30", "category": "shopping"}
+  ],
+  "credit_score": 712,
+  "monthly_income": 5700,
+  "employment": "Professor Escolar",
+  "profile_description": "Recuperação de Emergência Médica: Histórico de pagamento excelente e de longo prazo interrompido por despesas médicas imprevistas, mas demonstra um plano de gestão de dívidas responsável com renda em constante melhoria para restaurar um índice saudável de utilização de crédito.",
+  "model_output": "DECISÃO: RECUSAR\n\n• Limite de Crédito Atual: R$16.500\n• Novo Limite Proposto: Não recomendado\n• Score de Crédito: 712 (FICO 8)\n• Utilização total de crédito: 125,5% (severamente acima do limite)\n• Saldos atuais: R$20.710 em todas as contas\n• Histórico de pagamento: Perfeito (100% em dia)\n• Idade do crédito: Média de 8+ anos, conta mais antiga com 101 meses\n• Consultas recentes: 2 nos últimos 12 meses\n\n\nForte histórico de pagamentos e crescimento de renda (análise de tendência positiva), mas a utilização de 125,5% cria um risco material. A IA identifica padrões de despesas médicas sugerindo estresse temporário em vez de gastos excessivos crônicos. Recomendar consolidação de dívidas em vez de aumento de limite com base na análise de comportamento de gastos.",
+  "model_decision": "RECUSAR",
+  "new_credit_limit": 16500
+}

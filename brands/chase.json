@@ -1,0 +1,22 @@
+{
+  "brand_name": "Chase",
+  "images": {
+    "logo": {
+      "url": "https://cdn.brandfetch.io/idudVYts5w/theme/light/logo.svg?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#D3D3D3"
+    },
+    "icon": {
+      "url": "https://cdn.brandfetch.io/idudVYts5w/w/400/h/400/theme/dark/icon.jpeg?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#A9A9A9"
+    },
+    "symbol": {
+      "url": "https://cdn.brandfetch.io/idudVYts5w/theme/dark/symbol.svg?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#A9A9A9"
+    }
+  },
+  "colors": {
+    "color_dark": "#717171",
+    "color_light": "#ffffff",
+    "color_accent": "#117aca"
+  }
+}

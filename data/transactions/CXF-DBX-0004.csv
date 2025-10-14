@@ -1,0 +1,33 @@
+tr_date,tr_time,tr_merchant,tr_amount,tr_mcc,tr_category
+2025-04-29,14:23,Posto Petrobras,56.19,5541,Gas
+2025-04-27,09:45,Cafeteria do Bairro,9.81,5814,Food
+2025-04-26,16:30,Pão de Açúcar,111.45,5411,Groceries
+2025-04-26,12:15,Starbucks,7.56,5814,Food
+2025-04-23,19:20,Posto Petrobras,48.1,5541,Gas
+2025-04-22,11:45,Lojas Americanas,52.34,5310,Retail
+2025-04-20,15:30,Pagamento Fatura Cartão,-526.78,6011,Payment
+2025-04-19,20:15,Drogasil,67.89,5310,Retail
+2025-04-18,08:45,Cafeteria do Bairro,6.23,5814,Food
+2025-04-17,14:30,Pão de Açúcar,89.56,5411,Groceries
+2025-04-16,18:20,Posto Shell,62.78,5541,Gas
+2025-04-15,08:00,Salário Gerente Mkt,-5800,8299,Income
+2025-04-14,12:45,Netflix,13.99,7832,Entertainment
+2025-04-13,17:30,Starbucks,8.92,5814,Food
+2025-04-12,09:15,Seguro de Carro,132.45,6300,Insurance
+2025-04-11,16:45,Carrefour,78.34,5411,Groceries
+2025-04-10,13:20,Conta de Luz - Enel,124.67,4900,Utilities
+2025-04-09,19:45,Lojas Americanas,45.89,5310,Retail
+2025-04-08,11:30,Plano Claro Celular,89.23,4814,Telecom
+2025-04-07,15:45,Cafeteria do Bairro,5.67,5814,Food
+2025-04-06,20:30,St. Marche,95.78,5411,Groceries
+2025-04-05,14:15,Starbucks,7.34,5814,Food
+2025-04-04,17:45,Droga Raia,34.56,5310,Retail
+2025-04-03,12:30,Posto Ipiranga,54.92,5541,Gas
+2025-04-02,18:15,Carrefour,87.23,5411,Groceries
+2025-04-01,08:45,Aluguel Apartamento,1800,6513,Housing
+2025-01-31,16:45,Móveis Tok&Stok,456.78,5712,Furniture
+2025-01-30,14:20,Pagamento Final Advogado Divórcio,1500,8111,Legal
+2025-01-29,19:30,Magazine Luiza - Eletrônicos,289.34,5732,Electronics
+2025-01-28,11:15,Empresa de Mudança,890,7519,Transportation
+2025-01-27,17:45,Depósito Caução Aluguel,1800,6513,Housing
+2025-01-26,13:30,Leroy Merlin,234.56,5200,Home

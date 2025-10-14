@@ -1,0 +1,22 @@
+{
+  "brand_name": "US Bank",
+  "images": {
+    "logo": {
+      "url": "https://cdn.brandfetch.io/id6EVneWal/theme/light/logo.svg?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#D3D3D3"
+    },
+    "icon": {
+      "url": "https://cdn.brandfetch.io/id6EVneWal/w/360/h/360/theme/dark/icon.jpeg?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#A9A9A9"
+    },
+    "symbol": {
+      "url": "https://cdn.brandfetch.io/id6EVneWal/theme/dark/symbol.svg?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#A9A9A9"
+    }
+  },
+  "colors": {
+    "color_dark": "#0c2074",
+    "color_light": "#ffffff",
+    "color_accent": "#DE162B"
+  }
+}

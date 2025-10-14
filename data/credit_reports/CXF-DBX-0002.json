@@ -1,0 +1,103 @@
+{
+  "header": {
+    "report_id": "CR-2025-090225-SC002",
+    "bureau": "Equifax",
+    "report_date": "2025-09-02",
+    "consumer_name": "Carlos Ferreira",
+    "ssn": "***-**-7193",
+    "date_of_birth": "1990-05-22",
+    "addresses": [
+      {
+        "address": "Av. Paulista, 456, Apto 10, São Paulo, SP 01310-000",
+        "date_reported": "2019-07-01",
+        "type": "Atual"
+      }
+    ]
+  },
+  "credit_score": {
+    "fico_score_8": 712,
+    "vantage_score_4": 718,
+    "score_factors": [
+      "Proporção de saldos para limites de crédito está muito alta nas contas de crédito rotativo",
+      "Valor devido em contas rotativas é muito alto",
+      "Aumento recente na utilização de contas rotativas"
+    ]
+  },
+  "trade_lines": [
+    {
+      "account_number": "****9847",
+      "creditor_name": "Bank of America",
+      "account_type": "Cartão de Crédito",
+      "date_opened": "2018-09-12",
+      "credit_limit": 5000,
+      "current_balance": 4234,
+      "payment_status": "Em dia",
+      "payment_history": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "months_reviewed": 84,
+      "last_payment_date": "2025-08-15",
+      "last_payment_amount": 500
+    },
+    {
+      "account_number": "****2156",
+      "creditor_name": "Bradesco",
+      "account_type": "Cartão de Crédito",
+      "date_opened": "2017-03-28",
+      "credit_limit": 8000,
+      "current_balance": 2847,
+      "payment_status": "Em dia",
+      "payment_history": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "months_reviewed": 101,
+      "last_payment_date": "2025-08-18",
+      "last_payment_amount": 300
+    },
+    {
+      "account_number": "****8765",
+      "creditor_name": "Santander",
+      "account_type": "Cartão de Crédito",
+      "date_opened": "2019-11-05",
+      "credit_limit": 3500,
+      "current_balance": 1289,
+      "payment_status": "Em dia",
+      "payment_history": "000000000000000000000000000000000000000000000000000000000000000000000",
+      "months_reviewed": 70,
+      "last_payment_date": "2025-08-20",
+      "last_payment_amount": 150
+    },
+    {
+      "account_number": "****4432",
+      "creditor_name": "Honda Financial",
+      "account_type": "Financiamento de Veículo",
+      "date_opened": "2021-06-15",
+      "original_amount": 28500,
+      "current_balance": 12340,
+      "payment_status": "Em dia",
+      "payment_history": "000000000000000000000000000000000000000000000000000",
+      "months_reviewed": 51,
+      "last_payment_date": "2025-08-01",
+      "last_payment_amount": 445
+    }
+  ],
+  "inquiries": [
+    {
+      "inquiry_date": "2021-06-12",
+      "creditor_name": "Honda Financial",
+      "inquiry_type": "Hard"
+    },
+    {
+      "inquiry_date": "2019-11-01",
+      "creditor_name": "Santander",
+      "inquiry_type": "Hard"
+    }
+  ],
+  "public_records": [],
+  "collections": [],
+  "employment_history": [
+    {
+      "employer": "Secretaria de Educação de São Paulo",
+      "position": "Professor de Ensino Fundamental",
+      "date_verified": "2025-07-15",
+      "income": "68400",
+      "employment_status": "Tempo Integral"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Flask==3.0.0
+requests==2.32.4
+python-dotenv==1.1.1
+backoff==2.2.1
+uv==0.8.15
+databricks-agents==1.4.0
+langchain==0.3.27
+langgraph==0.6.6
+databricks-langchain==0.7.1

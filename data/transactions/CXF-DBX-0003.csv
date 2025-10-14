@@ -1,0 +1,20 @@
+tr_date,tr_time,tr_merchant,tr_amount,tr_mcc,tr_category
+2025-05-30,09:38,St. Marche,92.25,5411,Groceries
+2025-05-28,02:56,Tesla Supercharger,33.58,5541,Gas
+2025-05-28,18:19,Rappi Prime,44.97,5968,Online
+2025-05-28,09:14,Rappi Prime,51.11,5968,Online
+2025-05-26,22:54,Uber Black,41.91,5968,Online
+2025-05-26,12:30,The Coffee,12.84,5814,Food
+2025-05-25,17:45,Pão de Açúcar,136.71,5411,Groceries
+2025-05-25,01:23,Tesla Supercharger,46.12,5541,Gas
+2025-05-24,15:20,The Coffee,19.34,5814,Food
+2025-05-24,08:15,Transferência XP Investimentos,3664,6211,Investment
+2025-05-23,11:30,St. Marche,61.87,5411,Groceries
+2025-05-22,19:45,Tesla Supercharger,58.92,5541,Gas
+2025-05-21,14:25,The Coffee,16.45,5814,Food
+2025-05-20,09:12,Pão de Açúcar,174.23,5411,Groceries
+2025-05-19,22:30,Rappi Prime,35.67,5968,Online
+2025-05-18,16:15,Tesla Supercharger,42.87,5541,Gas
+2025-05-17,20:45,The Coffee,8.92,5814,Food
+2025-05-16,13:20,Investimento BTG Pactual,3789,6211,Investment
+2025-05-15,08:00,Salário Eng. de Software,-11500,8299,Income

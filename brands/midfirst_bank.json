@@ -1,0 +1,22 @@
+{
+  "brand_name": "MidFirst Bank",
+  "images": {
+    "logo": {
+      "url": "https://cdn.brandfetch.io/idWiUHwkEB/w/820/h/107/theme/dark/logo.png?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#A9A9A9"
+    },
+    "icon": {
+      "url": "https://cdn.brandfetch.io/idWiUHwkEB/w/1080/h/1080/theme/dark/icon.jpeg?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#A9A9A9"
+    },
+    "symbol": {
+      "url": null,
+      "background_color": null
+    }
+  },
+  "colors": {
+    "color_dark": "#761c19",
+    "color_light": "#ffffff",
+    "color_accent": "#cc6a14"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "header": {
+    "report_id": "CR-2025-090225-SC004",
+    "bureau": "Equifax",
+    "report_date": "2025-09-02",
+    "consumer_name": "Lucas Martins",
+    "ssn": "***-**-8462",
+    "date_of_birth": "1995-12-03",
+    "addresses": [
+      {
+        "address": "Rua dos Pinheiros, 789, Apto 4C, São Paulo, SP 05422-011",
+        "date_reported": "2025-01-15",
+        "type": "Atual"
+      },
+      {
+        "address": "Av. Brigadeiro Luís Antônio, 1523, São Paulo, SP 01317-001",
+        "date_reported": "2022-04-01",
+        "type": "Anterior"
+      }
+    ]
+  },
+  "credit_score": {
+    "fico_score_8": 689,
+    "vantage_score_4": 694,
+    "score_factors": [
+      "Proporção de saldos para limites de crédito está muito alta nas contas de crédito rotativo",
+      "Muitas consultas de crédito recentes",
+      "Mudanças recentes no perfil de crédito"
+    ]
+  },
+  "trade_lines": [
+    {
+      "account_number": "****3421",
+      "creditor_name": "Bradesco",
+      "account_type": "Cartão de Crédito",
+      "date_opened": "2020-03-12",
+      "credit_limit": 8000,
+      "current_balance": 3247,
+      "payment_status": "Em dia",
+      "payment_history": "000000000000000000000000000000000000000000000000000000000000000000",
+      "months_reviewed": 66,
+      "last_payment_date": "2025-08-15",
+      "last_payment_amount": 250
+    },
+    {
+      "account_number": "****7889",
+      "creditor_name": "Bank of America",
+      "account_type": "Cartão de Crédito",
+      "date_opened": "2019-07-22",
+      "credit_limit": 5500,
+      "current_balance": 2134,
+      "payment_status": "Em dia",
+      "payment_history": "000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "months_reviewed": 73,
+      "last_payment_date": "2025-08-18",
+      "last_payment_amount": 180
+    },
+    {
+      "account_number": "****9876",
+      "creditor_name": "Toyota Financial",
+      "account_type": "Financiamento de Veículo",
+      "date_opened": "2022-05-10",
+      "original_amount": 32000,
+      "current_balance": 0,
+      "payment_status": "Pago conforme acordado - Fechado",
+      "payment_history": "000000000000000000000000000000000000000",
+      "months_reviewed": 39,
+      "last_payment_date": "2025-02-15",
+      "last_payment_amount": 1247,
+      "account_status": "Fechado - Pago"
+    },
+    {
+      "account_number": "****1234",
+      "creditor_name": "Hipoteca Compartilhada - FECHADA",
+      "account_type": "Hipoteca",
+      "date_opened": "2022-04-01",
+      "original_amount": 485000,
+      "current_balance": 0,
+      "payment_status": "Pago conforme acordado - Fechado",
+      "payment_history": "000000000000000000000000000000000000",
+      "months_reviewed": 35,
+      "last_payment_date": "2024-12-30",
+      "account_status": "Fechado - Vendido/Transferido"
+    }
+  ],
+  "inquiries": [
+    {
+      "inquiry_date": "2025-01-12",
+      "creditor_name": "Análise de Crédito para Aluguel",
+      "inquiry_type": "Hard"
+    },
+    {
+      "inquiry_date": "2025-01-08",
+      "creditor_name": "Análise de Crédito para Aluguel",
+      "inquiry_type": "Hard"
+    },
+    {
+      "inquiry_date": "2024-12-15",
+      "creditor_name": "Análise de Crédito para Aluguel",
+      "inquiry_type": "Hard"
+    },
+    {
+      "inquiry_date": "2022-05-05",
+      "creditor_name": "Toyota Financial",
+      "inquiry_type": "Hard"
+    }
+  ],
+  "public_records": [
+    {
+      "record_type": "Decreto de Divórcio",
+      "filing_date": "2024-10-15",
+      "court": "Tribunal de Justiça de São Paulo",
+      "status": "Decreto Final Emitido",
+      "case_number": "FL24-789456"
+    }
+  ],
+  "collections": [],
+  "employment_history": [
+    {
+      "employer": "TechFlow Marketing Solutions",
+      "position": "Gerente de Marketing",
+      "date_verified": "2025-07-20",
+      "income": "78000",
+      "employment_status": "Tempo Integral"
+    }
+  ]
+}

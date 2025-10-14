@@ -1,0 +1,22 @@
+{
+  "id": "CXF-DBX-0003",
+  "name": "Ana Sanchez",
+  "account": "****7723",
+  "balance": 51054.79,
+  "credit_limit": 55500,
+  "credit_used": 4982,
+  "transactions": [
+    {"id": 1, "description": "Apple Store", "amount": -2299.0, "date": "Hoje, 14:34", "category": "shopping"},
+    {"id": 2, "description": "Salário Meta", "amount": 12500.0, "date": "Ontem, 09:00", "category": "transfer"},
+    {"id": 3, "description": "Restaurante Sofisticado", "amount": -145.6, "date": "30 de Dez, 11:45", "category": "restaurant"},
+    {"id": 4, "description": "Tesla Supercharger", "amount": -28.5, "date": "29 de Dez, 18:15", "category": "fuel"},
+    {"id": 5, "description": "Supermercado Whole Foods", "amount": -87.42, "date": "28 de Dez, 19:30", "category": "shopping"}
+  ],
+  "credit_score": 798,
+  "monthly_income": 15416,
+  "employment": "Engenheira de Software",
+  "profile_description": "Score de crédito alto (798) com excelente histórico de pagamentos, mas métricas de utilização de crédito enganosas devido à inclusão de um financiamento de veículo, mascarando uma gestão de crédito saudável.",
+  "model_output": "DECISÃO: RECUSAR\n\n• Limite de Crédito Atual: R$55.500\n• Novo Limite Proposto: Não recomendado\n• Score de Crédito: 798\n• Histórico de pagamento perfeito (100% em dia)\n• Utilizando atualmente 91,3% do crédito disponível (R$50.652 de R$55.500 de limite total)\n• Alta utilização principalmente devido ao financiamento do veículo (R$45.670), mas os cartões de crédito mostram uma utilização razoável\n• 4 contas abertas com histórico de crédito de 8 anos\n\n\nExcelente score de crédito com pagamentos impecáveis, mas a utilização de 91,3% representa um risco significativo apesar da renda de R$8.642 (+R$197/mês de crescimento). A análise da IA revela um alto endividamento (financiamento de veículo de R$45.670) que requer desalavancagem. Recusar - recomendar primeiro atingir a meta de 30% de utilização.",
+  "model_decision": "RECUSAR",
+  "new_credit_limit": 55500
+}

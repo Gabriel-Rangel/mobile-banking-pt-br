@@ -1,0 +1,22 @@
+{
+  "brand_name": "Scotiabank",
+  "images": {
+    "logo": {
+      "url": "https://cdn.brandfetch.io/idpIpGPfn2/theme/dark/logo.svg?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#A9A9A9"
+    },
+    "icon": {
+      "url": "https://cdn.brandfetch.io/idpIpGPfn2/w/400/h/400/theme/dark/icon.jpeg?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#A9A9A9"
+    },
+    "symbol": {
+      "url": "https://cdn.brandfetch.io/idpIpGPfn2/theme/dark/symbol.svg?c=1bxidGbtGuEM7jbJoA57o",
+      "background_color": "#A9A9A9"
+    }
+  },
+  "colors": {
+    "color_dark": "#8230DF",
+    "color_light": "#FFFFFF",
+    "color_accent": "#ec111a"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "CXF-DBX-0004",
+  "name": "Lucas Martins",
+  "account": "****3421",
+  "balance": 20183.91,
+  "credit_limit": 13500,
+  "credit_used": 5381,
+  "transactions": [
+    {"id": 1, "description": "Despesas de Mudança", "amount": -890.0, "date": "Hoje, 14:34", "category": "shopping"},
+    {"id": 2, "description": "Salário de Marketing", "amount": 5200.0, "date": "Ontem, 09:00", "category": "transfer"},
+    {"id": 3, "description": "Pedido no iFood", "amount": -23.75, "date": "30 de Dez, 11:45", "category": "restaurant"},
+    {"id": 4, "description": "Posto Ipiranga", "amount": -45.2, "date": "29 de Dez, 18:15", "category": "fuel"},
+    {"id": 5, "description": "Móveis Tok&Stok", "amount": -234.5, "date": "28 de Dez, 19:30", "category": "shopping"}
+  ],
+  "credit_score": 689,
+  "monthly_income": 6500,
+  "employment": "Gerente de Marketing",
+  "profile_description": "Forte disciplina de pagamento a longo prazo com renda crescente, mas a utilização de crédito atual elevada sugere um aperto temporário no fluxo de caixa em vez de má gestão de crédito.",
+  "model_output": "DECISÃO: CONTRA-PROPOSTA\n\n• Limite de Crédito Atual: R$13.500\n• Novo Limite Proposto: R$18.000\n• Score de Crédito: 689\n• Utilização atual: 39,9%\n• Histórico de pagamento perfeito (100% em dia ao longo de 213 meses)\n• 4 consultas recentes nos últimos 12 meses (busca por apartamentos)\n• Duas contas de crédito rotativo ativas: Wells Fargo (limite de R$8.000, 40,6% de util.) e Bank of America (limite de R$5.500, 38,8% de util.)\n\n\nHistórico de pagamento perfeito com renda estável de R$7.668 e trajetória de crescimento positiva. A IA detecta múltiplas solicitações de crédito para apartamentos e padrões de transação que indicam uma grande transição de vida. A utilização de 39,9% é elevada, mas a análise comportamental sugere uma situação temporária durante a fase de mudança. Contra-proposta de R$18.000 - o contexto do evento de vida apoia uma expansão moderada.",
+  "model_decision": "APROVAR",
+  "new_credit_limit": 18000
+}

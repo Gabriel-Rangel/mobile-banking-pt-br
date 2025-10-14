@@ -1,0 +1,45 @@
+tr_date,tr_time,tr_merchant,tr_amount,tr_mcc,tr_category
+2025-08-28,14:23,Magazine Luiza,75.82,5310,Online
+2025-08-28,09:45,Zara,85.9,5651,Clothing
+2025-08-27,22:30,Plano Vivo Celular,68.71,4814,Telecom
+2025-08-27,16:45,Posto Ipiranga,56.65,5541,Gas
+2025-08-26,11:20,Lojas Americanas,58,5310,Online
+2025-08-26,20:15,Pagamento Cliente T (Design),-2456.83,7372,Income
+2025-08-25,14:30,Ganhos Uber/99,-89.12,4121,Income
+2025-08-25,18:45,Cafeteria do Bairro,8.25,5814,Food
+2025-08-24,15:30,Ganhos Uber/99,-76.45,4121,Income
+2025-08-23,12:15,The Coffee,11.50,5814,Food
+2025-08-23,19:20,Posto Shell,42.18,5541,Gas
+2025-08-22,08:30,Aluguel,1200,6513,Housing
+2025-08-22,14:45,Pão de Açúcar,67.23,5411,Groceries
+2025-08-21,16:30,Ganhos Uber/99,-82.67,4121,Income
+2025-08-21,09:15,Droga Raia,28.45,5310,Health
+2025-08-20,20:45,Pagamento Cliente K (Design),-2847.92,7372,Income
+2025-08-20,11:30,McDonald's,15.75,5814,Food
+2025-08-19,17:15,Adobe Creative Cloud,52.99,5734,Software
+2025-08-19,13:20,Ganhos Uber/99,-74.23,4121,Income
+2025-08-18,18:45,Mercado Livre,145.67,5968,Online
+2025-08-18,10:30,Padaria da Esquina,9.85,5814,Food
+2025-08-17,15:45,Ganhos Uber/99,-91.45,4121,Income
+2025-08-17,12:20,Carrefour,78.92,5411,Groceries
+2025-08-16,19:30,Pagamento Fatura Cartão,-365.45,6011,Payment
+2025-08-16,08:15,Cafeteria do Bairro,7.25,5814,Food
+2025-08-15,14:20,Conta de Luz - Enel,98.45,4900,Utilities
+2025-08-15,16:45,Posto Petrobras,48.92,5541,Gas
+2025-08-14,11:30,Ganhos Uber/99,-87.23,4121,Income
+2025-08-14,20:15,iFood,18.50,5814,Food
+2025-08-13,13:45,Saque Banco24Horas,80,6011,Cash
+2025-08-12,17:20,Ganhos Uber/99,-79.67,4121,Income
+2025-08-12,09:30,Extra Hipermercado,92.45,5411,Groceries
+2025-08-11,15:15,Lojas Renner,124.50,5651,Clothing
+2025-08-10,18:30,Pagamento Cliente A (Design),-1987.45,7372,Income
+2025-08-09,12:45,Posto Shell,51.23,5541,Gas
+2025-08-09,14:20,Cafeteria do Bairro,9.75,5814,Food
+2025-08-08,16:30,Ganhos Uber/99,-83.92,4121,Income
+2025-08-07,10:15,Casas Bahia,287.65,5732,Electronics
+2025-08-06,19:45,Pão de Açúcar,65.48,5411,Groceries
+2025-08-05,13:20,Ganhos Uber/99,-88.75,4121,Income
+2025-08-04,11:30,The Coffee,12.25,5814,Food
+2025-08-03,17:45,Amazon.com.br,76.92,5968,Online
+2025-08-02,15:20,Ganhos Uber/99,-85.45,4121,Income
+2025-08-01,09:30,Padaria da Esquina,14.75,5814,Food
