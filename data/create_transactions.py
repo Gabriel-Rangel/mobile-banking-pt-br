@@ -97,7 +97,7 @@ income_trend_monthly = (
 # COMMAND ----------
 
 sql(f"""
-CREATE TABLE IF NOT EXISTS {catalog}.{schema}.income_trend_summary (
+CREATE OR REPLACE TABLE {catalog}.{schema}.income_trend_summary (
     customer_id STRING COMMENT 'Unique customer identifier',
     monthly_income ARRAY<STRUCT<month: DATE, income: DOUBLE>> COMMENT 'Array of monthly income values with corresponding month',
     avg_monthly_income DOUBLE COMMENT 'Average monthly income across all months observed',
@@ -112,7 +112,7 @@ COMMENT 'Summary income trend features per customer, used to evaluate income sta
 # COMMAND ----------
 
 sql(f"""
-CREATE TABLE IF NOT EXISTS {catalog}.{schema}.income_trend_monthly (
+CREATE OR REPLACE TABLE {catalog}.{schema}.income_trend_monthly (
     customer_id STRING COMMENT 'Unique customer identifier',
     month DATE COMMENT 'Month bucket for the transaction aggregation',
     income DOUBLE COMMENT 'Total inflows (income) for the month',
