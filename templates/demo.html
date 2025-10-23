@@ -11,13 +11,11 @@
 </head>
 <body>
     <div class="container">
-        <!-- Mobile Banking App -->
         <div class="mobile-app">
             <div class="phone-frame">
                 <div class="phone-screen">
                     <div class="mobile-container">
                         <div class="content-area">
-                <!-- Header -->
                 <header class="app-header">
                     <div class="header-content">
                         <div class="header-left">
@@ -41,7 +39,6 @@
                     </div>
                 </header>
 
-                <!-- Balance Section -->
                 <section class="balance-section">
                     <div class="balance-card">
                         <div class="balance-header">
@@ -52,7 +49,7 @@
                         </div>
                         <div class="balance-amount">
                             <span class="currency">R$</span>
-                            <span class="amount">{{ "{:,.2f}".format(user.balance) }}</span>
+                            <span class="amount">{{ "{:,.2f}".format(user.balance).replace(',', 'v').replace('.', ',').replace('v', '.') }}</span>
                         </div>
                         <div class="balance-change positive">
                             <i class="fas fa-arrow-up"></i>
@@ -61,12 +58,11 @@
                     </div>
                 </section>
 
-                <!-- Credit Limit Section -->
                 <section class="credit-section">
                     <div class="credit-card">
                         <div class="credit-header">
                             <h3>Limite de Crédito</h3>
-                            <span class="credit-used">R${{ "{:,}".format(user.credit_used) }} / R${{ "{:,}".format(user.credit_limit) }}</span>
+                            <span class="credit-used">R${{ "{:,.0f}".format(user.credit_used).replace(',', '.') }} / R${{ "{:,.0f}".format(user.credit_limit).replace(',', '.') }}</span>
                         </div>
                         <div class="credit-progress">
                             <div class="progress-bar">
@@ -85,7 +81,6 @@
                     </div>
                 </section>
 
-                <!-- Credit Card Section -->
                 <section class="card-section">
                     <h3 class="section-title">Meus Cartões</h3>
                     <div class="card-carousel">
@@ -126,7 +121,6 @@
                     </div>
                 </section>
 
-                <!-- Quick Actions -->
                 <section class="quick-actions">
                     <h3 class="section-title">Ações Rápidas</h3>
                     <div class="actions-grid">
@@ -149,7 +143,6 @@
                     </div>
                 </section>
 
-                <!-- Recent Transactions -->
                 <section class="transactions-section">
                     <div class="transactions-header">
                         <h3 class="section-title">Transações Recentes</h3>
@@ -169,15 +162,16 @@
                                     <i class="fas fa-gas-pump"></i>
                                 {% elif transaction.category == 'restaurant' %}
                                     <i class="fas fa-utensils"></i>
-                                {% endif %}
+                                {% else %}
+                                    <i class="fas fa-dollar-sign"></i> {% endif %}
                             </div>
                             <div class="transaction-details">
                                 <h4>{{ transaction.description }}</h4>
                                 <p>{{ transaction.date }}</p>
                             </div>
                             <div class="transaction-amount {% if transaction.amount > 0 %}positive{% else %}negative{% endif %}">
-                                <span>{% if transaction.amount > 0 %}+{% endif %}</span>
-                                <span>R${{ "{:,.2f}".format(transaction.amount|abs) }}</span>
+                                <span>{% if transaction.amount < 0 %}-{% elif transaction.amount > 0 %}+{% endif %}</span>
+                                <span>R${{ "{:,.2f}".format(transaction.amount|abs).replace(',', 'v').replace('.', ',').replace('v', '.') }}</span>
                             </div>
                         </div>
                         {% endfor %}
@@ -185,7 +179,6 @@
                 </section>
                         </div>
 
-                <!-- Bottom Navigation -->
                 <nav class="bottom-nav">
                     <button class="nav-item active">
                         <i class="fas fa-home"></i>
@@ -209,7 +202,6 @@
                     </button>
                 </nav>
 
-                <!-- Consent Popup -->
                 <div id="consentPopup" class="consent-popup">
                     <div class="consent-dialog">
                         <div class="consent-header">
@@ -221,13 +213,13 @@
                                 Para processar sua solicitação de aumento de limite, precisamos do seu consentimento para:
                                 <br><br>
                                 • Revisar seu histórico de transações e padrões de gastos<br>
-                                • Realizar uma consulta de crédito nos birôs de crédito<br>
+                                • Realizar uma consulta de crédito nos birôs de crédito (Serasa, SPC, etc.)<br>
                                 • Analisar a atividade da sua conta e histórico de pagamentos
                             </div>
                             <div class="consent-warning">
-                                <strong>Importante:</strong> Isso pode resultar em uma consulta ao seu score de crédito que pode afetá-lo temporariamente.
+                                <strong>Importante:</strong> Esta consulta não afeta seu score de crédito.
                             </div>
-                            
+
                             <div class="income-section">
                                 <label for="annualIncome" class="income-label">Renda Anual Líquida (R$):</label>
                                 <input type="number" id="annualIncome" class="income-input" placeholder="Digite sua renda anual líquida" min="0" step="1000">
@@ -246,7 +238,6 @@
             </div>
         </div>
 
-        <!-- API Demo Panel -->
         <div class="api-panel">
             <div class="panel-header">
                 <h2 id="panelTitle">Decisão Baseada em Regras</h2>
@@ -269,21 +260,21 @@
     </div>
 
     <script>
-        // Apply branded CSS if available
+        // Aplica o CSS da marca, se disponível
         document.addEventListener('DOMContentLoaded', function() {
             const brandedCSS = sessionStorage.getItem('brandedCSS');
             const brandIdentity = sessionStorage.getItem('brandIdentity');
-            
+
             if (brandedCSS) {
-                // Inject branded CSS
+                // Injeta o CSS da marca
                 document.getElementById('brandedCSS').textContent = brandedCSS;
             }
-            
+
             if (brandIdentity) {
                 try {
                     const brand = JSON.parse(brandIdentity);
-                    
-                    // Update page title and bank name
+
+                    // Atualiza o título da página e o nome do banco
                     if (brand.brand_name) {
                         document.title = `${brand.brand_name} Banking - {{ user.name }}`;
                         const welcomeText = document.querySelector('.user-greeting p');
@@ -291,26 +282,20 @@
                             welcomeText.textContent = `Bem-vindo(a) ao ${brand.brand_name}`;
                         }
                     }
-                    
-                    // Add bank logo/icon to card if available (prioritize icon > symbol > logo for credit cards)
+
+                    // Adiciona o logo/ícone do banco ao cartão, se disponível
                     if (brand.images) {
                         const cardLogo = document.querySelector('.card-type');
                         if (cardLogo) {
                             let imageUrl = null;
-                            let altText = `${brand.brand_name} `;
-                            
-                            // Priority: icon (best for cards) > symbol > logo (fallback)
+                            let altText = `${brand.brand_name || 'Banco'} `;
                             if (brand.images.icon && brand.images.icon.url) {
-                                imageUrl = brand.images.icon.url;
-                                altText += 'ícone';
+                                imageUrl = brand.images.icon.url; altText += 'ícone';
                             } else if (brand.images.symbol && brand.images.symbol.url) {
-                                imageUrl = brand.images.symbol.url;
-                                altText += 'símbolo';
+                                imageUrl = brand.images.symbol.url; altText += 'símbolo';
                             } else if (brand.images.logo && brand.images.logo.url) {
-                                imageUrl = brand.images.logo.url;
-                                altText += 'logo';
+                                imageUrl = brand.images.logo.url; altText += 'logo';
                             }
-                            
                             if (imageUrl) {
                                 cardLogo.innerHTML = `<img src="${imageUrl}" alt="${altText}" style="max-height: 40px; max-width: 40px; width: auto; height: auto; object-fit: contain;">`;
                             }
@@ -322,34 +307,30 @@
             }
         });
 
-        // Current user context
+        // Contexto do usuário atual
         const currentUser = '{{ user_id }}';
 
-        // Improved scroll function for better UX
+        // Função de rolagem aprimorada
         function scrollToBottom(container, delay = 0, smooth = true) {
             setTimeout(() => {
                 if (smooth && container.scrollTo) {
-                    container.scrollTo({
-                        top: container.scrollHeight,
-                        behavior: 'smooth'
-                    });
+                    container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
                 } else {
-                    // Fallback for older browsers or immediate scroll
                     container.scrollTop = container.scrollHeight;
                 }
             }, delay);
         }
 
-        // AI Toggle functionality
+        // Seletor de IA
         function toggleAIMode() {
             const aiToggle = document.getElementById('aiToggle');
             const panelTitle = document.getElementById('panelTitle');
             const panelDescription = document.getElementById('panelDescription');
             const outputPlaceholder = document.getElementById('outputPlaceholder');
-            
+
             if (aiToggle.checked) {
                 panelTitle.textContent = 'Decisão Aumentada por IA';
-                panelDescription.textContent = 'Esta demo mostra como a IA generativa e os fluxos de trabalho com agentes podem acelerar as consultas de crédito através da análise inteligente de dados. Nossos agentes de IA orquestram múltiplas chamadas de API, combinando dados internos de transações de clientes com informações de birôs de crédito de terceiros para tomar decisões de empréstimo em tempo real com maior precisão e velocidade.';
+                panelDescription.textContent = 'Esta demo mostra como a IA generativa e os fluxos de trabalho com agentes podem acelerar as consultas de crédito através da análise inteligente de dados. Nossos agentes de IA orquestram múltiplas chamadas de API, combinando dados internos de transações de clientes com informações de birôs de crédito para tomar decisões de empréstimo em tempo real com maior precisão e velocidade.';
                 outputPlaceholder.textContent = 'Pressione o botão para iniciar a execução do Fluxo de Trabalho do Agente';
             } else {
                 panelTitle.textContent = 'Decisão Baseada em Regras';
@@ -358,12 +339,11 @@
             }
         }
 
-        // Credit request functionality
+        // Solicitação de crédito
         function showConsentPopup() {
-            // Prefill annual income based on monthly income
-            const annualIncome = {{ user.monthly_income }} * 12;
-            document.getElementById('annualIncome').value = annualIncome;
-            
+            const monthlyIncome = {{ user.monthly_income }};
+            const annualIncome = monthlyIncome * 12;
+            document.getElementById('annualIncome').value = annualIncome > 0 ? annualIncome : ''; // Evita 0 se a renda for 0
             document.getElementById('consentPopup').classList.add('show');
         }
 
@@ -372,426 +352,318 @@
         }
 
         function acceptCreditRequest() {
-            // Validate income input
             const incomeInput = document.getElementById('annualIncome');
             const income = parseInt(incomeInput.value);
-            
+
             if (!income || income <= 0) {
-                alert('Por favor, insira uma renda anual válida.');
-                incomeInput.focus();
-                return;
+                alert('Por favor, insira uma renda anual líquida válida.');
+                incomeInput.focus(); return;
             }
-            
-            if (income < 10000) {
-                alert('A renda anual deve ser de pelo menos R$10.000 para avaliação de crédito.');
-                incomeInput.focus();
-                return;
-            }
-            
-            // Store income for use in API calls
+            // Removido o mínimo de 10k para flexibilidade
+            // if (income < 10000) {
+            //     alert('A renda anual deve ser de pelo menos R$10.000 para avaliação de crédito.');
+            //     incomeInput.focus(); return;
+            // }
+
             window.userAnnualIncome = income;
-            
-            // Close popup
             closeConsentPopup();
-            
-            // Hide the request button
             document.getElementById('requestIncreaseBtn').style.display = 'none';
-            
-            // Show notification with spinner
             const notification = document.getElementById('creditNotification');
-            notification.textContent = 'Solicitação de aumento de limite enviada. Você receberá uma atualização em breve.';
+            notification.textContent = 'Solicitação de aumento de limite enviada. Processando...';
             notification.className = 'credit-notification show spinner';
-            
-            // Execute credit check API calls on the right panel
             executeCreditCheckApiCalls();
         }
 
-        // Credit decision handling
+        // --- CORREÇÃO DA LÓGICA DE DECISÃO ---
         async function handleCreditDecision(decision, data) {
             const notification = document.getElementById('creditNotification');
             const progressBar = document.querySelector('.progress-fill');
             const creditUsedSpan = document.querySelector('.credit-used');
             const output = document.getElementById('api-output');
-            
-            // Disable the buttons immediately
+
+            // Desabilita os botões
             const buttons = document.querySelectorAll('.decision-btn');
             buttons.forEach(btn => {
                 btn.disabled = true;
                 btn.style.opacity = '0.6';
                 btn.style.cursor = 'not-allowed';
             });
-            
+
             if (decision === 'accept') {
-                // Check the actual decision from the API response
-                const actualDecision = data.decision;
-                
-                if (actualDecision === 'APPROVE') {
-                    // Show PUT request for credit provisioning
+                const actualDecision = data.decision; // Pode ser "APROVAR" ou "RECUSAR"
+
+                if (actualDecision === 'APROVAR') {
+                    // --- Lógica de APROVAÇÃO ---
                     const provisionCallDiv = document.createElement('div');
                     provisionCallDiv.className = 'api-call';
                     provisionCallDiv.innerHTML = `
-                        <div>
-                            <span class="api-method">PUT</span>
-                            <span class="api-url">/api/credit/provision</span>
-                        </div>
-                        <div class="api-status loading">Provisionando novo limite de crédito...<span class="api-spinner"></span></div>
-                    `;
-                    
-                    // Add TSYS logo underneath
+                        <div><span class="api-method">PUT</span> <span class="api-url">/api/credit/provision</span></div>
+                        <div class="api-status loading">Provisionando novo limite de crédito...<span class="api-spinner"></span></div>`;
+
                     const tsysLogoDiv = document.createElement('div');
                     tsysLogoDiv.className = 'api-response api-logo-container';
                     tsysLogoDiv.innerHTML = `
                         <div class="api-provider-info tsys-api">
                             <img src="{{ url_for('static', filename='tsys.svg') }}" alt="TSYS" class="api-provider-logo">
-                            <div class="provider-info">
-                                <span class="api-provider-text">TSYS</span>
-                                <span class="api-badge">CHAMADA DE API</span>
-                            </div>
-                        </div>
-                    `;
+                            <div class="provider-info"><span class="api-provider-text">TSYS</span><span class="api-badge">CHAMADA DE API</span></div>
+                        </div>`;
                     provisionCallDiv.appendChild(tsysLogoDiv);
                     output.appendChild(provisionCallDiv);
                     scrollToBottom(output, 200);
-                    // Ensure scroll after element is added
-                    scrollToBottom(output, 400);
-                    
-                    // Simulate provisioning API call with delay
-                    await new Promise(resolve => setTimeout(resolve, 2000));
+
+                    await new Promise(resolve => setTimeout(resolve, 2000)); // Simula API
                     const provisionStatusDiv = provisionCallDiv.querySelector('.api-status');
                     provisionStatusDiv.textContent = '200 OK';
                     provisionStatusDiv.className = 'api-status';
-                    scrollToBottom(output, 200);
-                    // Double scroll to ensure TSYS is visible
-                    scrollToBottom(output, 600);
-                    
-                    // Final scroll to ensure TSYS provisioning is fully visible
-                    scrollToBottom(output, 500);
-                    // Extra final scroll with longer delay
-                    scrollToBottom(output, 1000);
-                    
-                    // Extract new credit limit from response data first
-                    let newLimit = null;
-                    if (data.agent_output && data.agent_output.includes('R$10.000')) {
-                        newLimit = 10000;
-                    } else if (data.new_limit) {
-                        newLimit = data.new_limit;
-                    } else {
-                        // Default increase of $3000
-                        const currentLimit = {{ user.credit_limit }};
-                        newLimit = currentLimit + 3000;
-                    }
-                    
-                    // Update mobile notification to green congratulations with new limit
-                    notification.textContent = `Congratulations! Credit limit increase approved up to $${newLimit.toLocaleString()}.`;
+                    scrollToBottom(output, 400); // Garante visibilidade
+
+                    // Usa o new_limit retornado pelo backend
+                    let newLimit = data.new_limit;
+                    // Formatação de moeda brasileira
+                    const formatCurrency = (value) => `R$${value.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+
+
+                    notification.textContent = `Parabéns! Aumento de limite aprovado para ${formatCurrency(newLimit)}.`;
                     notification.className = 'credit-notification show approved';
-                    
-                    // Update credit limit display and progress bar
+
                     if (newLimit) {
                         const currentUsed = {{ user.credit_used }};
                         const newUtilization = (currentUsed / newLimit * 100).toFixed(1);
-                        
-                        // Update the credit used/limit text
-                        creditUsedSpan.textContent = `$${currentUsed.toLocaleString()} / $${newLimit.toLocaleString()}`;
-                        
-                        // Update progress bar
+                        creditUsedSpan.textContent = `${formatCurrency(currentUsed)} / ${formatCurrency(newLimit)}`;
                         progressBar.style.width = `${newUtilization}%`;
-                        
-                        console.log(`Limite de crédito atualizado: R$${newLimit.toLocaleString()}, Utilização: ${newUtilization}%`);
+                        console.log(`Limite atualizado: ${formatCurrency(newLimit)}, Utilização: ${newUtilization}%`);
                     }
-                } else if (actualDecision === 'CONDITIONAL') {
-                    // Decision was CONDITIONAL - yellow color
-                    notification.textContent = 'Your credit limit cannot be increased at that time, contact us for more information';
-                    notification.className = 'credit-notification show conditional';
-                } else {
-                    // Decision was DECLINED or other non-approved status (model declined)
-                    notification.textContent = 'Your credit limit was declined, contact us for more information';
-                    notification.className = 'credit-notification show declined';
+                    // --- FIM Lógica de APROVAÇÃO ---
+
+                } else { // Trata 'RECUSAR'
+                    notification.textContent = 'Seu aumento de limite de crédito foi recusado, entre em contato para mais informações.';
+                    notification.className = 'credit-notification show declined'; // Vermelho para recusa
                 }
-                
+
             } else if (decision === 'decline') {
-                // User clicked decline button - yellow color like conditional
-                notification.textContent = 'Your credit limit cannot be increased at that time, contact us for more information';
-                notification.className = 'credit-notification show conditional';
+                // Usuário clicou em 'Recusar'
+                notification.textContent = 'Solicitação de aumento de limite cancelada.';
+                notification.className = 'credit-notification show conditional'; // Amarelo para cancelado
             }
+             // Rolagem final
+            scrollToBottom(document.querySelector('.output-container'), 500);
         }
 
+        // Função para exibir saída formatada do modo Regras
+        function displayRuleBasedOutput(data) {
+            const output = document.getElementById('api-output');
+            const callDiv = output.querySelector('.api-call:last-child');
+            const responseDiv = callDiv.querySelector('.api-response');
+
+            // Usa a saída formatada do backend OU formata aqui
+            let formattedResponse = data.rule_output_display || '';
+            if (!formattedResponse) {
+                 // Formatação de moeda brasileira
+                 const formatCurrency = (value) => `R$${value.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+
+                 formattedResponse = `DECISÃO: ${data.decision}\n\n`;
+                 formattedResponse += `Limite de Crédito Atual: ${formatCurrency(data.current_limit)}\n`;
+                 if (data.decision === "APROVAR") {
+                     formattedResponse += `Novo Limite Proposto: ${formatCurrency(data.new_limit)}\n`;
+                 }
+                 formattedResponse += `Score de Crédito: ${data.credit_score}\n`;
+                 formattedResponse += `Utilização de Crédito: ${data.credit_utilization}%\n\n`;
+                 formattedResponse += `Recomendação: ${data.recommendation}\n\n`;
+                 if (data.score_factors && data.score_factors.length > 0) {
+                     formattedResponse += 'Fatores do Score:\n';
+                     data.score_factors.forEach(factor => {
+                         formattedResponse += `• ${factor}\n`;
+                     });
+                 }
+            }
+            responseDiv.textContent = formattedResponse;
+
+             // Adiciona botões Aceitar/Recusar
+             const buttonContainer = document.createElement('div');
+             buttonContainer.className = 'decision-buttons';
+             buttonContainer.style.cssText = 'margin-top: 15px; display: flex; gap: 10px; justify-content: flex-end;';
+
+             const acceptBtn = document.createElement('button');
+             acceptBtn.textContent = 'Aceitar';
+             acceptBtn.className = 'decision-btn accept-btn';
+             acceptBtn.style.cssText = 'background: #27ae60; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; transition: background 0.2s ease;';
+             acceptBtn.onmouseover = () => acceptBtn.style.background = '#229954';
+             acceptBtn.onmouseout = () => acceptBtn.style.background = '#27ae60';
+             acceptBtn.onclick = () => handleCreditDecision('accept', data);
+
+             const declineBtn = document.createElement('button');
+             declineBtn.textContent = 'Recusar';
+             declineBtn.className = 'decision-btn decline-btn';
+             declineBtn.style.cssText = 'background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; transition: background 0.2s ease;';
+             declineBtn.onmouseover = () => declineBtn.style.background = '#c0392b';
+             declineBtn.onmouseout = () => declineBtn.style.background = '#e74c3c';
+             declineBtn.onclick = () => handleCreditDecision('decline', data);
+
+             buttonContainer.appendChild(declineBtn);
+             buttonContainer.appendChild(acceptBtn);
+             callDiv.appendChild(buttonContainer);
+             scrollToBottom(output, 100); // Rola um pouco após adicionar botões
+        }
+
+        // Função principal que executa as chamadas
         async function executeCreditCheckApiCalls() {
             const output = document.getElementById('api-output');
             const aiToggle = document.getElementById('aiToggle');
             const aiMode = aiToggle.checked;
-            
-            // Show mobile notification and hide request button
-            const requestBtn = document.getElementById('requestIncreaseBtn');
-            if (requestBtn) {
-                requestBtn.style.display = 'none';
-            }
-            const notification = document.getElementById('creditNotification');
-            notification.textContent = 'Solicitação de aumento de limite enviada. Você receberá uma atualização em breve.';
-            notification.className = 'credit-notification show spinner';
-            
+
+            // Limpa a saída anterior e mostra o cabeçalho
             output.innerHTML = `<div class="api-output-header">
-                ${aiMode ? 'Aumento de Limite Aumentado por IA' : 'Aumento de Limite Baseado em Regras'} - Processando:
+                ${aiMode ? 'Decisão Aumentada por IA' : 'Decisão Baseada em Regras'} - Processando:
             </div>`;
-            
-            // Initial scroll to show workflow start
             scrollToBottom(output, 100);
 
             try {
-                // First call - Credit Bureau (MCP in AI mode, API in rule-based)
+                // --- Chamada 1: Birô de Crédito ---
                 const bureauCallDiv = document.createElement('div');
                 bureauCallDiv.className = 'api-call';
-                if (aiMode) {
-                    bureauCallDiv.innerHTML = `
-                        <div>
-                            <span class="api-method mcp-method">MCP</span>
-                            <span class="api-url mcp-url">mcp://credit_bureau</span>
-                        </div>
-                        <div class="api-status loading">Conectando aos serviços de birô de crédito...<span class="api-spinner"></span></div>
-                    `;
-                } else {
-                    bureauCallDiv.innerHTML = `
-                        <div>
-                            <span class="api-method">GET</span>
-                            <span class="api-url">/api/credit/bureau</span>
-                        </div>
-                        <div class="api-status loading">Buscando dados do birô de crédito...<span class="api-spinner"></span></div>
-                    `;
-                }
-                
-                // Add credit bureau logos container underneath
+                bureauCallDiv.innerHTML = `
+                    <div><span class="api-method ${aiMode ? 'mcp-method">MCP' : '">GET'}</span> <span class="api-url ${aiMode ? 'mcp-url">mcp://credit_bureau' : '">/api/credit/bureau'}</span></div>
+                    <div class="api-status loading">Consultando birôs de crédito...<span class="api-spinner"></span></div>`;
                 const bureauLogosDiv = document.createElement('div');
                 bureauLogosDiv.className = 'api-response api-logo-container';
-                bureauLogosDiv.innerHTML = `
-                    <div class="credit-bureau-logos">
-                    </div>
-                `;
+                bureauLogosDiv.innerHTML = `<div class="credit-bureau-logos"></div>`; // Placeholder
                 bureauCallDiv.appendChild(bureauLogosDiv);
                 output.appendChild(bureauCallDiv);
                 scrollToBottom(output, 100);
 
-                // Keep spinner active while discovering bureau sources
                 const bureauStatusDiv = bureauCallDiv.querySelector('.api-status');
                 const bureauLogosContainer = bureauCallDiv.querySelector('.credit-bureau-logos');
-                
-                // Experian - appears first after initial delay
+
+                // Simula descoberta de fontes
                 await new Promise(resolve => setTimeout(resolve, 1500));
                 const experianDiv = document.createElement('div');
                 experianDiv.className = 'api-provider-info bureau-fade-in experian-api';
-                experianDiv.innerHTML = `
-                    <img src="{{ url_for('static', filename='experian.svg') }}" alt="Experian" class="api-provider-logo">
-                    <div class="provider-info">
-                        <span class="api-provider-text">Experian</span>
-                        <span class="api-badge">CHAMADA DE API</span>
-                    </div>
-                `;
+                experianDiv.innerHTML = `<img src="{{ url_for('static', filename='experian.svg') }}" alt="Experian" class="api-provider-logo"><div class="provider-info"><span class="api-provider-text">Experian</span><span class="api-badge">CHAMADA DE API</span></div>`;
                 bureauLogosContainer.appendChild(experianDiv);
                 scrollToBottom(output, 200);
-                
-                // ClearScore - only show in AI mode
+
                 if (aiMode) {
                     await new Promise(resolve => setTimeout(resolve, 1000));
                     const clearscoreDiv = document.createElement('div');
                     clearscoreDiv.className = 'api-provider-info bureau-fade-in clearscore-builton';
-                    clearscoreDiv.innerHTML = `
-                        <img src="{{ url_for('static', filename='clearscore.svg') }}" alt="ClearScore" class="api-provider-logo">
-                        <div class="provider-info">
-                            <span class="api-provider-text">ClearScore</span>
-                            <span class="builton-badge">Construído em Databricks</span>
-                        </div>
-                    `;
+                    clearscoreDiv.innerHTML = `<img src="{{ url_for('static', filename='clearscore.svg') }}" alt="ClearScore" class="api-provider-logo"><div class="provider-info"><span class="api-provider-text">ClearScore</span><span class="builton-badge">Construído em Databricks</span></div>`;
                     bureauLogosContainer.appendChild(clearscoreDiv);
                     scrollToBottom(output, 200);
                 }
-                
-                // Only after all sources are discovered, show completion
-                await new Promise(resolve => setTimeout(resolve, 500));
+
+                await new Promise(resolve => setTimeout(resolve, 500)); // Simula conclusão
                 bureauStatusDiv.textContent = '200 OK';
                 bureauStatusDiv.className = 'api-status';
                 scrollToBottom(output, 300);
 
-                // Segunda chamada - Transações (MCP no modo IA, API no modo baseado em regras)
+                // --- Chamada 2: Transações ---
                 const transactionsCallDiv = document.createElement('div');
                 transactionsCallDiv.className = 'api-call';
-                if (aiMode) {
-                    transactionsCallDiv.innerHTML = `
-                        <div>
-                            <span class="api-method mcp-method">MCP</span>
-                            <span class="api-url mcp-url">mcp://transaction_insights</span>
-                        </div>
-                        <div class="api-status loading">Conectando aos serviços de transações...<span class="api-spinner"></span></div>
-                    `;
-                } else {
-                    transactionsCallDiv.innerHTML = `
-                        <div>
-                            <span class="api-method">GET</span>
-                            <span class="api-url">/api/transactions</span>
-                        </div>
-                        <div class="api-status loading">Buscando histórico de transações...<span class="api-spinner"></span></div>
-                    `;
-                }
-                
-                // Add Databricks provider info underneath
+                transactionsCallDiv.innerHTML = `
+                    <div><span class="api-method ${aiMode ? 'mcp-method">MCP' : '">GET'}</span> <span class="api-url ${aiMode ? 'mcp-url">mcp://transaction_insights' : '">/api/transactions'}</span></div>
+                    <div class="api-status loading">Analisando histórico de transações...<span class="api-spinner"></span></div>`;
                 const databricksLogoDiv = document.createElement('div');
                 databricksLogoDiv.className = 'api-response api-logo-container';
-                if (aiMode) {
-                    databricksLogoDiv.innerHTML = `
-                        <div class="api-provider-info databricks-mcp">
-                            <img src="{{ url_for('static', filename='databricks.svg') }}" alt="Databricks" class="api-provider-logo">
-                            <div class="provider-info">
-                                <span class="api-provider-text">Plataforma de Inteligência</span>
-                                <span class="uc-function-badge">FUNÇÃO UC</span>
-                            </div>
+                databricksLogoDiv.innerHTML = `
+                    <div class="api-provider-info ${aiMode ? 'databricks-mcp' : 'databricks-api'}">
+                        <img src="{{ url_for('static', filename='databricks.svg') }}" alt="Databricks" class="api-provider-logo">
+                        <div class="provider-info">
+                            <span class="api-provider-text">${aiMode ? 'Plataforma de Inteligência' : 'Data Warehouse Corporativo'}</span>
+                            <span class="${aiMode ? 'uc-function-badge">FUNÇÃO UC' : 'read-sql-badge">LEITURA SQL'}</span>
                         </div>
-                    `;
-                } else {
-                    databricksLogoDiv.innerHTML = `
-                        <div class="api-provider-info databricks-api">
-                            <img src="{{ url_for('static', filename='databricks.svg') }}" alt="Databricks" class="api-provider-logo">
-                            <div class="provider-info">
-                                <span class="api-provider-text">Data Warehouse Corporativo</span>
-                                <span class="read-sql-badge">LEITURA SQL</span>
-                            </div>
-                        </div>
-                    `;
-                }
+                    </div>`;
                 transactionsCallDiv.appendChild(databricksLogoDiv);
                 output.appendChild(transactionsCallDiv);
                 scrollToBottom(output, 100);
 
-                // Simulate transactions API call with delay
-                await new Promise(resolve => setTimeout(resolve, 2000));
+                await new Promise(resolve => setTimeout(resolve, 2000)); // Simula API
                 const transactionsStatusDiv = transactionsCallDiv.querySelector('.api-status');
                 transactionsStatusDiv.textContent = '200 OK';
                 transactionsStatusDiv.className = 'api-status';
                 scrollToBottom(output, 300);
 
-                // Main POST call - Process Request
+                // --- Chamada 3: Processamento da Decisão ---
                 const callDiv = document.createElement('div');
                 callDiv.className = 'api-call';
-                if (aiMode) {
-                    callDiv.innerHTML = `
-                        <div>
-                            <span class="api-method mcp-method">MCP</span>
-                            <span class="api-url mcp-url">mcp://credit_decisioning</span>
-                        </div>
-                        <div class="api-status loading">Raciocinando...<span class="api-spinner"></span></div>
-                    `;
-                } else {
-                    callDiv.innerHTML = `
-                        <div>
-                            <span class="api-method">POST</span>
-                            <span class="api-url">/api/credit/process-request</span>
-                        </div>
-                        <div class="api-status loading">Análise Baseada em Regras...<span class="api-spinner"></span></div>
-                    `;
-                }
+                callDiv.innerHTML = `
+                    <div><span class="api-method ${aiMode ? 'mcp-method">MCP' : '">POST'}</span> <span class="api-url ${aiMode ? 'mcp-url">mcp://credit_decisioning' : '">/api/credit/process-request'}</span></div>
+                    <div class="api-status loading">${aiMode ? 'Raciocinando...' : 'Análise Baseada em Regras...'}<span class="api-spinner"></span></div>`;
+                const responseDiv = document.createElement('div');
+                responseDiv.className = 'api-response';
+                if (aiMode) { responseDiv.style.whiteSpace = 'pre-wrap'; }
+                callDiv.appendChild(responseDiv);
                 output.appendChild(callDiv);
                 scrollToBottom(output, 100);
 
-                // Create response div
-                const responseDiv = document.createElement('div');
-                responseDiv.className = 'api-response';
-                if (aiMode) {
-                    responseDiv.style.whiteSpace = 'pre-wrap';
-                }
-                callDiv.appendChild(responseDiv);
-
-                // Make unified API call
+                // Faz a chamada unificada
                 fetch('/api/credit/process-request', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({ 
-                        user_id: currentUser, 
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        user_id: currentUser,
                         ai_mode: aiMode,
                         annual_income: window.userAnnualIncome || null
                     })
                 })
                 .then(response => {
                     const statusDiv = callDiv.querySelector('.api-status');
-                    
                     if (response.ok) {
-                        // Handle JSON response for both AI and rule-based modes
                         response.json().then(data => {
                             statusDiv.textContent = '200 OK';
                             statusDiv.className = 'api-status';
-                            
-                            let formattedResponse = '';
-                            
+
+                            // Adiciona botões e exibe a resposta formatada
                             if (aiMode && data.agent_output) {
-                                // AI mode - display agent output directly
-                                formattedResponse = data.agent_output;
+                                responseDiv.textContent = data.agent_output;
+                                // Adiciona botões para modo IA
+                                 const buttonContainer = document.createElement('div');
+                                 buttonContainer.className = 'decision-buttons';
+                                 buttonContainer.style.cssText = 'margin-top: 15px; display: flex; gap: 10px; justify-content: flex-end;';
+                                 const acceptBtn = document.createElement('button');
+                                 acceptBtn.textContent = 'Aceitar';
+                                 acceptBtn.className = 'decision-btn accept-btn';
+                                 acceptBtn.style.cssText = 'background: #27ae60; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; transition: background 0.2s ease;';
+                                 acceptBtn.onmouseover = () => acceptBtn.style.background = '#229954';
+                                 acceptBtn.onmouseout = () => acceptBtn.style.background = '#27ae60';
+                                 acceptBtn.onclick = () => handleCreditDecision('accept', data);
+                                 const declineBtn = document.createElement('button');
+                                 declineBtn.textContent = 'Recusar';
+                                 declineBtn.className = 'decision-btn decline-btn';
+                                 declineBtn.style.cssText = 'background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; transition: background 0.2s ease;';
+                                 declineBtn.onmouseover = () => declineBtn.style.background = '#c0392b';
+                                 declineBtn.onmouseout = () => declineBtn.style.background = '#e74c3c';
+                                 declineBtn.onclick = () => handleCreditDecision('decline', data);
+                                 buttonContainer.appendChild(declineBtn);
+                                 buttonContainer.appendChild(acceptBtn);
+                                 callDiv.appendChild(buttonContainer);
+
+                            } else if (!aiMode) {
+                                // Modo Regras: Usa a função dedicada
+                                displayRuleBasedOutput(data);
                             } else {
-                                // Modo baseado em regras - formata a resposta tradicional
-                                formattedResponse = `DECISÃO: ${data.decision}\n\n`;
-                                formattedResponse += `Limite de Crédito Atual: R$${data.current_limit?.toLocaleString()}\n`;
-                                formattedResponse += `Novo Limite Proposto: R$${data.new_limit?.toLocaleString()}\n`;
-                                formattedResponse += `Score de Crédito: ${data.credit_score}\n`;
-                                formattedResponse += `Utilização de Crédito: ${data.credit_utilization}%\n\n`;
-                                formattedResponse += `Recomendação: ${data.recommendation}\n\n`;
-                                
-                                if (data.score_factors && data.score_factors.length > 0) {
-                                    formattedResponse += 'Fatores do Score:\n';
-                                    data.score_factors.forEach(factor => {
-                                        formattedResponse += `• ${factor}\n`;
-                                    });
-                                }
+                                responseDiv.textContent = "Resposta inesperada do servidor."; // Fallback
                             }
-                            
-                            responseDiv.textContent = formattedResponse;
-                            
-                            // Add Accept/Decline buttons after the response
-                            const buttonContainer = document.createElement('div');
-                            buttonContainer.className = 'decision-buttons';
-                            buttonContainer.style.cssText = 'margin-top: 15px; display: flex; gap: 10px; justify-content: flex-end;';
-                            
-                            const acceptBtn = document.createElement('button');
-                            acceptBtn.textContent = 'Aceitar';
-                            acceptBtn.className = 'decision-btn accept-btn';
-                            acceptBtn.style.cssText = 'background: #27ae60; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; transition: background 0.2s ease;';
-                            acceptBtn.onmouseover = () => acceptBtn.style.background = '#229954';
-                            acceptBtn.onmouseout = () => acceptBtn.style.background = '#27ae60';
-                            acceptBtn.onclick = () => handleCreditDecision('accept', data);
-                            
-                            const declineBtn = document.createElement('button');
-                            declineBtn.textContent = 'Recusar';
-                            declineBtn.className = 'decision-btn decline-btn';
-                            declineBtn.style.cssText = 'background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; transition: background 0.2s ease;';
-                            declineBtn.onmouseover = () => declineBtn.style.background = '#c0392b';
-                            declineBtn.onmouseout = () => declineBtn.style.background = '#e74c3c';
-                            declineBtn.onclick = () => handleCreditDecision('decline', data);
-                            
-                            buttonContainer.appendChild(declineBtn);
-                            buttonContainer.appendChild(acceptBtn);
-                            
-                            callDiv.appendChild(buttonContainer);
-                            
-                            scrollToBottom(output, 500);
+                            scrollToBottom(output, 500); // Rola após adicionar botões
                         }).catch(jsonError => {
                             console.error('Erro de análise JSON:', jsonError);
-                            statusDiv.textContent = 'Erro de Análise';
-                            statusDiv.className = 'api-status';
-                            statusDiv.style.color = '#ef4444';
+                            statusDiv.textContent = 'Erro de Análise'; statusDiv.className = 'api-status'; statusDiv.style.color = '#ef4444';
                             responseDiv.textContent = 'Falha ao analisar a resposta';
                         });
                     } else {
-                        statusDiv.textContent = 'Erro';
-                        statusDiv.className = 'api-status';
-                        statusDiv.style.color = '#ef4444';
-                        responseDiv.textContent = 'Serviço indisponível';
+                        statusDiv.textContent = 'Erro ' + response.status; statusDiv.className = 'api-status'; statusDiv.style.color = '#ef4444';
+                        response.text().then(text => responseDiv.textContent = text || 'Serviço indisponível'); // Mostra erro do servidor se houver
                     }
                 })
                 .catch(error => {
                     const statusDiv = callDiv.querySelector('.api-status');
-                    statusDiv.textContent = 'Erro de Conexão';
-                    statusDiv.className = 'api-status';
-                    statusDiv.style.color = '#ef4444';
+                    statusDiv.textContent = 'Erro de Conexão'; statusDiv.className = 'api-status'; statusDiv.style.color = '#ef4444';
                     responseDiv.textContent = `Erro: ${error.message}`;
                 });
 
             } catch (error) {
                 console.error('Erro na sequência da API:', error);
+                 output.innerHTML += `<div class="api-call" style="color:#ef4444;">Erro ao executar o fluxo: ${error.message}</div>`;
+                 scrollToBottom(output, 100);
             }
         }
     </script>

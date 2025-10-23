@@ -36,7 +36,7 @@ A demo possui **branding institucional dinâmico** que adapta toda a experiênci
 
 A demo inclui quatro perfis de clientes cuidadosamente elaborados para destacar a vantagem da IA sobre os sistemas de pontuação tradicionais.:
 
-### 1. **Ana Julia Oliveira** - Trabalhadora da "Gig Economy"
+### 1. **Julia Oliveira** - Trabalhadora da "Gig Economy"
 *Score de Crédito: 678*
 > **Desafio**: Renda inconsistente de trabalhos como freelancer e motorista de aplicativo cria um perfil de crédito imprevisível. No entanto, os últimos meses mostram uma forte trajetória de crescimento nos ganhos e hábitos de consumo disciplinados, indicando uma estabilidade financeira emergente.
 

@@ -350,47 +350,47 @@ def credit_bureau_inquiry():
 
 @app.route('/api/risk-assessment/analyze', methods=['POST'])
 def risk_assessment():
-    """Analyze risk and provide recommendation"""
+    """Analisa o risco e fornece uma recomendação"""
     user_id = request.json.get('user_id')
     ai_mode = request.json.get('ai_mode', False)
     
     if user_id not in USERS:
-        return jsonify({"error": "User not found"}), 404
+        return jsonify({"error": "Usuário não encontrado"}), 404
     
     user = USERS[user_id]
     
-    # Simulate processing delay
+    # Simula um atraso no processamento
     time.sleep(0.8 + random.random() * 1.2)
     
-    # Simple risk calculation based on credit score and utilization
+    # Cálculo de risco simples baseado no score de crédito e utilização
     credit_utilization = (user['credit_used'] / user['credit_limit']) * 100
     
     if user['credit_score'] >= 750:
-        risk_score = "LOW"
+        risk_score = "BAIXO"
         max_increase = 3000
-        recommendation = "APPROVE"
+        recommendation = "APROVAR"
     elif user['credit_score'] >= 700:
-        risk_score = "MEDIUM"
+        risk_score = "MÉDIO"
         max_increase = 2000
-        recommendation = "APPROVE"
+        recommendation = "APROVAR"
     else:
-        risk_score = "MEDIUM-HIGH"
+        risk_score = "MÉDIO-ALTO"
         max_increase = 1000
-        recommendation = "CONDITIONAL"
+        recommendation = "CONDICIONAL"
     
-    # AI mode provides more nuanced analysis
+    # O modo IA fornece uma análise mais detalhada
     if ai_mode:
-        # Factor in income and spending patterns
-        income_ratio = user['monthly_income'] / (user['credit_used'] / 12)  # Monthly debt-to-income
+        # Leva em conta a renda e os padrões de gastos
+        income_ratio = user['monthly_income'] / (user['credit_used'] / 12)  # Relação dívida/renda mensal
         if income_ratio > 10 and user['credit_score'] > 700:
             max_increase += 500
-            risk_score = "LOW" if risk_score == "MEDIUM" else risk_score
+            risk_score = "BAIXO" if risk_score == "MÉDIO" else risk_score
     
     return jsonify({
         "riskScore": risk_score,
         "recommendation": recommendation,
         "maxIncrease": max_increase,
-        "processingMode": "AI-Enhanced" if ai_mode else "Rule-Based",
+        "processingMode": "Aprimorado por IA" if ai_mode else "Baseado em Regras",
         "factors": {
             "creditScore": user['credit_score'],
             "utilization": round(credit_utilization, 1),
@@ -428,73 +428,86 @@ def agent_status():
 
 @app.route('/api/credit/process-request', methods=['POST'])
 def process_credit_request():
-    """Process credit limit increase request - either rule-based or AI-augmented"""
+    """Processa a solicitação de aumento de limite de crédito - baseado em regras ou aumentado por IA"""
     user_id = request.json.get('user_id')
     ai_mode = request.json.get('ai_mode', False)
-    
-    print(f"[DEBUG] Request received: user_id={user_id}, ai_mode={ai_mode}, AGENT_AVAILABLE={AGENT_AVAILABLE}, GLOBAL_AGENT={GLOBAL_AGENT is not None}")
-    
+
+    print(f"[DEBUG] Solicitação recebida: user_id={user_id}, ai_mode={ai_mode}, AGENT_AVAILABLE={AGENT_AVAILABLE}, GLOBAL_AGENT={GLOBAL_AGENT is not None}")
+
     if user_id not in USERS:
-        return jsonify({"error": "User not found"}), 404
-    
+        return jsonify({"error": "Usuário não encontrado"}), 404
+
     user = USERS[user_id]
     if ai_mode:
+        # Modo IA busca a decisão pré-definida no JSON do usuário
+        time.sleep(5.0 + random.random() * 5.0)  # Simula atraso maior
 
-        # Mocked for Demo purpose
-        time.sleep(5.0 + random.random() * 5.0)  # Simulate longer processing delay (5-10 seconds)
-
-        # Format the response for the UI
+        # Garante que os valores padrão sejam usados se não estiverem no JSON
         response_data = {
-            "decision": user['model_decision'],
-            "agent_output": user['model_output'],
+            "decision": user.get('model_decision', 'RECUSAR'),
+            "agent_output": user.get('model_output', 'Análise não disponível.'),
             "current_limit": user['credit_limit'],
-            "new_limit": user['new_credit_limit'],
+            "new_limit": user.get('new_credit_limit', user['credit_limit']),
             "processing_mode": "AI-Augmented"
         }
-
         return jsonify(response_data)
-            
+
     else:
-        # Rule-based mode: Return score factors from credit report
-        time.sleep(2.0 + random.random() * 2.0)  # Simulate longer processing delay (2-4 seconds)
-        
-        # Get score factors from the user's credit report if available
+        # Modo baseado em regras: Lógica simplificada APROVAR/RECUSAR
+        time.sleep(2.0 + random.random() * 2.0)  # Simula atraso
+
         score_factors = []
         if 'credit_report' in user and 'credit_score' in user['credit_report']:
             score_factors = user['credit_report']['credit_score'].get('score_factors', [])
-        
-        # Calculate credit utilization
-        credit_utilization = (user['credit_used'] / user['credit_limit']) * 100 if user['credit_limit'] > 0 else 0
-        
-        # Simple rule-based decision logic
-        if user['credit_score'] >= 750:
-            decision = "APPROVE"
+
+        credit_utilization = (user['credit_used'] / user['credit_limit']) * 100 if user.get('credit_limit', 0) > 0 else 0
+
+        # Lógica de decisão simplificada APROVAR/RECUSAR
+        if user.get('credit_score', 0) >= 750:
+            decision = "APROVAR"
             new_limit = user['credit_limit'] + 3000
-            recommendation = "Excellent credit profile"
-        elif user['credit_score'] >= 700:
-            decision = "APPROVE" 
+            recommendation = "Excelente perfil de crédito"
+        elif user.get('credit_score', 0) >= 700: # Aprova >= 700
+            decision = "APROVAR"
             new_limit = user['credit_limit'] + 2000
-            recommendation = "Good credit profile"
-        elif user['credit_score'] >= 650:
-            decision = "CONDITIONAL"
-            new_limit = user['credit_limit'] + 1000
-            recommendation = "Fair credit profile"
-        else:
-            decision = "DECLINE"
-            new_limit = user['credit_limit']
-            recommendation = "Credit profile does not meet minimum requirements"
-        
+            recommendation = "Bom perfil de crédito"
+        else: # Scores < 700 são RECUSADOS
+            decision = "RECUSAR"
+            new_limit = user['credit_limit'] # Limite não muda na recusa
+            recommendation = "Perfil de crédito não atende aos requisitos mínimos"
+
+        # Constrói o dicionário de resposta PRIMEIRO
         response_data = {
             "decision": decision,
             "current_limit": user['credit_limit'],
-            "new_limit": new_limit,
-            "credit_score": user['credit_score'],
+            "new_limit": new_limit if decision == "APROVAR" else user['credit_limit'],
+            "credit_score": user.get('credit_score', 0),
             "credit_utilization": round(credit_utilization, 1),
             "score_factors": score_factors,
             "recommendation": recommendation,
             "processing_mode": "Rule-Based"
         }
-        
+
+        # --- CORREÇÃO AQUI ---
+        # Formata a string de saída USANDO o dicionário response_data
+        formatted_rule_output = f"DECISÃO: {response_data['decision']}\n\n"
+        # Usando .get com um valor padrão 0 para evitar erros se a chave não existir
+        formatted_rule_output += f"Limite de Crédito Atual: R${response_data.get('current_limit', 0):,.0f}\n".replace(',', '.')
+        if response_data['decision'] == "APROVAR":
+            formatted_rule_output += f"Novo Limite Proposto: R${response_data.get('new_limit', 0):,.0f}\n".replace(',', '.')
+        formatted_rule_output += f"Score de Crédito: {response_data.get('credit_score', 'N/A')}\n"
+        formatted_rule_output += f"Utilização de Crédito: {response_data.get('credit_utilization', 0)}%\n\n"
+        formatted_rule_output += f"Recomendação: {response_data.get('recommendation', '')}\n\n"
+        # Verifica se 'score_factors' existe e não está vazio antes de iterar
+        if response_data.get('score_factors'):
+            formatted_rule_output += "Fatores do Score:\n"
+            for factor in response_data['score_factors']:
+                formatted_rule_output += f"• {factor}\n"
+        # --- FIM DA CORREÇÃO ---
+
+        # Adiciona a string formatada ao dicionário de resposta
+        response_data["rule_output_display"] = formatted_rule_output.strip() # Remove espaços extras no final
+
         return jsonify(response_data)
 
 @app.route('/api/branding/generate-stylesheet', methods=['POST'])

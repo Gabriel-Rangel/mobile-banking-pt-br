@@ -3,7 +3,7 @@
     "report_id": "CR-2025-090225-SC001",
     "bureau": "Experian",
     "report_date": "2025-09-02",
-    "consumer_name": "Ana Julia Oliveira",
+    "consumer_name": "Julia Oliveira",
     "ssn": "***-**-4829",
     "date_of_birth": "1996-11-15",
     "addresses": [
@@ -24,8 +24,7 @@
     "vantage_score_4": 685,
     "score_factors": [
       "Histórico de crédito muito curto",
-      "Poucas contas atualmente pagas em dia",
-      "Proporção de saldos para limites de crédito está muito alta nas contas de crédito rotativo"
+      "Proporção de saldos para limites de crédito está muito alta nas contas de crédito"
     ]
   },
   "trade_lines": [
